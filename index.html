@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798173413">
+<meta name="app-build" content="1798174214">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -724,6 +724,15 @@ button{-webkit-tap-highlight-color:transparent}
 /* 12/25：沒有時間的待定行程；設定的按鈕格 */
 .g-t.nt0,.row .tm.nt0,.tr-t.nt0{font-size:13px;line-height:20px;letter-spacing:0;color:var(--sub)}
 #zTabs{flex-wrap:nowrap}
+/* 跨地點拖曳 */
+.xd,.xd .g-body,.xd .tr-body,.xd .tr-c,.xd .g,.xd [data-list]{overflow:visible}
+.xd .g,.xd .tr{position:relative}
+.xd .xsrc{z-index:6}
+.pg .xd .g.into,.xd .g.into{border-radius:20px;box-shadow:inset 0 0 0 2px var(--btn)}
+.xd .tr.into .tr-c{box-shadow:inset 0 0 0 2px var(--btn)}
+.dropbar{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.xd .into .tick,.xd .into .tickdot{visibility:hidden}
+.xd .into .g-body [data-drag],.xd .into .tr-body [data-drag]{transition:none}
 </style>
 </head>
 <body>
@@ -1496,6 +1505,7 @@ function renderPeople(){
 /* v3.7：點行程看細節、備案欄可新增行程、長按調整順序 */
 /* 狀態：是否已確認、是否有訂位，兩件事分開記（st 沿用舊值，舊資料不用轉換） */
 function isConf(x){return x.st==='booked'||x.st==='plan';}
+function isPend(g){return !!g&&(g.name==='待定行程'||/^試算表/.test(g.kind||''));}
 function isBk(x){return x.st==='booked'||!!x.bk;}
 function okMark(){return h('span',{'class':'okm',role:'img','aria-label':'已確認'},[svg('<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="currentColor" stroke="none"/><path d="M5.8 9.3l2.2 2.2 4.2-4.6" stroke="var(--btnInk)" stroke-width="1.6"/></svg>')]);}
 function marks(x){return h('span',{'class':'mks'},[isConf(x)?okMark():null,isConf(x)?null:h('span',{'class':'badge o'},['待定']),isBk(x)?h('span',{'class':'badge'},['有訂位']):null]);}
@@ -1753,7 +1763,7 @@ var DRAG=null;
     if(DRAG||st.tab!=='day'||!canEdit()||(e.button&&e.button!==0)||e.isPrimary===false)return;
     if(e.target.closest('a,.add,.xb,.bk-toggle'))return;
     var el=e.target.closest('[data-drag]'),own=el,list=null;
-    while(el&&root.contains(el)){list=el.parentNode;if(list.querySelectorAll(':scope>[data-drag]').length>1)break;el=list.closest('[data-drag]');} /* 只有一項時，改拖整個地點 */
+    while(el&&root.contains(el)){list=el.parentNode;if(list.querySelectorAll(':scope>[data-drag]').length>1||(el.getAttribute('data-drag')==='item'&&isPend(DATA[st.day].groups[+list.getAttribute('data-g')])&&DATA[st.day].groups.length>1))break;el=list.closest('[data-drag]');} /* 只有一項時，改拖整個地點 */
     if(!own||!root.contains(own))return;
     if(!el||!root.contains(el))el=null;
     wait={own:own,id:e.pointerId,x:e.clientX,y:e.clientY,el:el,list:list};
@@ -1762,7 +1772,8 @@ var DRAG=null;
   function begin(w){
     wait=null;
     var before=w.el.getBoundingClientRect().top,kind=w.el.getAttribute('data-drag');
-    DRAG={id:w.id,el:w.el,list:w.list,kind:kind,y:w.y,off:0,di:st.day};
+    DRAG={id:w.id,el:w.el,list:w.list,kind:kind,y:w.y,off:0,di:st.day,to:null,sig:J(DATA[st.day].groups)};
+    if(kind==='item'){DRAG.box=w.list.closest('.list,.tl');DRAG.src=w.list.closest('[data-drag=group]');DRAG.box.classList.add('xd');sc.style.overflowAnchor='none';DRAG.src.classList.add('xsrc');}
     if(kind==='group')w.list.classList.add('sorting');
     var sh=before-w.el.getBoundingClientRect().top; /* 收合後位置會跳，補回來讓它留在手指下 */
     if(Math.abs(sh)>1){var o0=sc.scrollTop;sc.scrollTop=o0-sh;sh=before-w.el.getBoundingClientRect().top;if(sh>1)w.list.style.paddingTop=sh+'px';}
@@ -1775,6 +1786,7 @@ var DRAG=null;
   function topOf(x){return DRAG.list.getBoundingClientRect().top+x.offsetTop-DRAG.list.offsetTop;}
   function place(){
     var D=DRAG,el=D.el,want=D.y-D.grab,H=el.offsetHeight,n=0,p,q;
+    if(D.kind==='item'&&aim(D)){el.style.transform='translateY('+Math.round(want-topOf(el))+'px)';return;}
     while(n++<50){
       p=sib(el,-1);q=sib(el,1);
       if(p&&want<topOf(p)+p.offsetHeight/2){D.list.insertBefore(p,el.nextSibling);continue;}
@@ -1783,10 +1795,36 @@ var DRAG=null;
     }
     el.style.transform='translateY('+Math.round(want-topOf(el))+'px)';
   }
+  /* 手指停在別的地點上：展開的顯示插入線，收合的整塊亮框 */
+  var bar=h('div',{'class':'dropbar','aria-hidden':'true'});
+  function aim(D){
+    var gs=D.box.querySelectorAll('[data-drag=group]'),t=null,i,r;
+    for(i=0;i<gs.length;i++){r=gs[i].getBoundingClientRect();if(D.y>=r.top&&D.y<r.bottom){t=gs[i];break;}}
+    if(!t)return !!D.to;
+    [].forEach.call(D.box.querySelectorAll('.into'),function(x){if(x!==t||t===D.src)x.classList.remove('into');});
+    if(t===D.src){D.to=null;bar.remove();return false;}
+    t.classList.add('into');
+    var ls=t.querySelector('[data-list=item]'),gi=+t.getAttribute('data-i');
+    if(!ls){bar.remove();D.to={gi:gi,i:-1};return true;}
+    var rs=ls.querySelectorAll(':scope>[data-drag]');
+    for(i=0;i<rs.length;i++){r=rs[i].getBoundingClientRect();if(D.y<r.top+r.height/2)break;}
+    if(rs[i]){if(bar.nextSibling!==rs[i])ls.insertBefore(bar,rs[i]);}else if(ls.lastChild!==bar)ls.appendChild(bar);
+    bar.style.height=D.el.offsetHeight+'px';D.to={gi:gi,i:i};return true;
+  }
+  function moveTo(D){
+    var gs=DATA[D.di].groups;if(J(gs)!==D.sig)return window.alert('行程剛剛被更新過，請再拖一次。');
+    var sg=+D.list.getAttribute('data-g'),src=gs[sg],tg=gs[D.to.gi],it=src.items.splice(+D.el.getAttribute('data-i'),1)[0];
+    if(isPend(src)&&!isPend(tg)&&!isConf(it)&&it.s){it.st=it.bk?'booked':'plan';delete it.bk;} /* 拖進已定行程＝確認 */
+    if(D.to.i<0)putByTime(tg.items,it);else tg.items.splice(D.to.i,0,it);
+    var op={},cut=!src.items.length;
+    gs.forEach(function(x,k){if(x!==src||!cut)op[D.di+'-'+(cut&&k>sg?k-1:k)]=x===tg||isOpen(D.di+'-'+k,k);});
+    if(cut){tg.alts=tg.alts.concat(src.alts);tg.notes=(tg.notes||[]).concat(src.notes||[]);gs.splice(sg,1);}
+    st.open=op;saveDays();
+  }
   function sib(el,dir){var x=dir<0?el.previousElementSibling:el.nextElementSibling;return x&&x.hasAttribute('data-drag')?x:null;}
   function auto(){
     if(!DRAG)return;
-    var r=sc.getBoundingClientRect(),dy=DRAG.y<r.top+56?-6:DRAG.y>r.bottom-56?6:0;
+    var r=sc.getBoundingClientRect(),dy=DRAG.y<r.top+84?-6:DRAG.y>r.bottom-84?6:0;
     if(dy){var o=sc.scrollTop;sc.scrollTop+=dy;if(sc.scrollTop!==o)place();}
     raf=requestAnimationFrame(auto);
   }
@@ -1808,6 +1846,7 @@ var DRAG=null;
   function end(ok){
     cancel();if(!DRAG)return;
     var D=DRAG;DRAG=null;cancelAnimationFrame(raf);eat=Date.now();
+    sc.style.overflowAnchor='';if(D.to){bar.remove();if(ok)moveTo(D);pendingR=false;render();return;}
     var ord=[].map.call(D.list.querySelectorAll(':scope>[data-drag]'),function(x){return +x.getAttribute('data-i');});
     var gs=DATA[D.di].groups,ch=ord.some(function(x,i){return x!==i;});
     if(ok&&ch){
@@ -1888,7 +1927,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.1';
+var PAGE_VER='v5.2';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
