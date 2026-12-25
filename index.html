@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798178049">
+<meta name="app-build" content="1798178190">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -737,13 +737,13 @@ button{-webkit-tap-highlight-color:transparent}
 .kpcur.dsel:focus-within{border-color:var(--ink)}
 /* 每個人分開確認 */
 .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.two{height:40px;flex:1 1 0;min-width:0;max-width:160px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--key);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
-.two::after{content:'';position:absolute;inset:-2px 0}
-.two span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.two i{width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}
-.two.on{border-color:var(--btn)}.two.on i{background:var(--btn);border-color:var(--btn)}
-.two[disabled]{opacity:.6;cursor:default}
-.tt>.two{margin-top:8px;max-width:180px}
+.pck{height:40px;flex:1 1 0;min-width:0;max-width:160px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--key);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
+.pck::after{content:'';position:absolute;inset:-2px 0}
+.pck span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pck i{width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}
+.pck.on{border-color:var(--btn)}.pck.on i{background:var(--btn);border-color:var(--btn)}
+.pck[disabled]{opacity:.6;cursor:default}
+.tt>.pck{margin-top:8px;max-width:180px}
 .cbn{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:-.03em;color:var(--sub)}
 .cbn.on{background:var(--btn)}
 </style>
@@ -1376,7 +1376,7 @@ function ckRow(o){
     inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done();}});
     inp.addEventListener('blur',done);
     tt.appendChild(inp);
-    if(o.x&&more.people.length>1){var on2=isTwo(o.x),tb=h('button',{type:'button','class':'two'+(on2?' on':''),role:'checkbox','aria-checked':String(on2),onclick:function(){fin=true;o.two(inp.value.trim());}},[h('i',{},on2?[CKI()]:[]),'每個人分開確認']);tb.addEventListener('pointerdown',function(e){e.preventDefault();});tb.addEventListener('mousedown',function(e){e.preventDefault();});tt.appendChild(tb);}
+    if(o.x&&more.people.length>1){var on2=isTwo(o.x),tb=h('button',{type:'button','class':'pck'+(on2?' on':''),role:'checkbox','aria-checked':String(on2),onclick:function(){fin=true;o.two(inp.value.trim());}},[h('i',{},on2?[CKI()]:[]),'每個人分開確認']);tb.addEventListener('pointerdown',function(e){e.preventDefault();});tb.addEventListener('mousedown',function(e){e.preventDefault();});tt.appendChild(tb);}
     setTimeout(function(){inp.focus();inp.select();},0);
   }else{
     tt.appendChild(h('div',{'class':'t1'},[o.t]));
@@ -1387,7 +1387,7 @@ function ckRow(o){
   if(tw){
     var ps=more.people,k=ps.filter(function(p){return ckOf(o.x,p.id);}).length;
     cb=h('span',{'class':'cbn'+(k===ps.length?' on':''),'aria-label':'已確認 '+k+' / '+ps.length+' 人'},[k===ps.length?CKI():k+'/'+ps.length]);
-    if(!o.editing)tt.appendChild(h('div',{'class':'who'},ps.map(function(p){var c=ckOf(o.x,p.id);return h('button',{type:'button','class':'two'+(c?' on':''),role:'checkbox','aria-checked':String(c),'aria-label':o.t+'：'+pLabel(p.id),disabled:o.ro?'disabled':null,onclick:function(e){e.stopPropagation();o.put(p.id);}},[h('i',{},c?[CKI()]:[]),h('span',{},[pLabel(p.id)])]);})));
+    if(!o.editing)tt.appendChild(h('div',{'class':'who'},ps.map(function(p){var c=ckOf(o.x,p.id);return h('button',{type:'button','class':'pck'+(c?' on':''),role:'checkbox','aria-checked':String(c),'aria-label':o.t+'：'+pLabel(p.id),disabled:o.ro?'disabled':null,onclick:function(e){e.stopPropagation();o.put(p.id);}},[h('i',{},c?[CKI()]:[]),h('span',{},[pLabel(p.id)])]);})));
   }
   var kids=[cb,tt];
   if(o.del&&!o.ro)kids.push(h('button',{type:'button','class':'dl','aria-label':'刪除 '+o.t,onclick:o.del},[ico(P_X,'var(--mu)',16)]));
@@ -1986,7 +1986,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.4';
+var PAGE_VER='v5.4.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
