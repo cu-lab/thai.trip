@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798174214">
+<meta name="app-build" content="1798174496">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -733,6 +733,8 @@ button{-webkit-tap-highlight-color:transparent}
 .dropbar{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .xd .into .tick,.xd .into .tickdot{visibility:hidden}
 .xd .into .g-body [data-drag],.xd .into .tr-body [data-drag]{transition:none}
+.kpcur.dsel{min-width:76px}.kpcur.dsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:pointer}
+.kpcur.dsel:focus-within{border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1637,7 +1639,18 @@ function openStop(di,gi,o){
   var d=DATA[di],src=null,gn=null;
   if(o){var f0=findStop(o);if(!f0){closeSheet2();render();return;}src=f0.arr[f0.i];if(o.kind==='item'&&f0.g.name!==src.n)gn=f0.g.name;}
   var alt=o&&o.kind==='alt';
-  var v={g:gn,n:src?src.n:'',s:src&&src.s||'',e:src&&src.e||'',q:'',u:'',rem:!!alt,cf:src&&!alt?isConf(src):true,bk:src&&!alt?isBk(src):false,m:src?memo(src,alt):''};
+  var v={g:gn,n:src?src.n:'',s:src&&src.s||'',e:src&&src.e||'',q:'',u:'',rem:!!alt,cf:src&&!alt?isConf(src):true,bk:src&&!alt?isBk(src):false,m:src?memo(src,alt):'',d:di,to:o?null:gi};
+  /* 放到哪個地點：待定的放那天的待定行程，其他自成一項；-1＝獨立行程 */
+  function slot(){var gs=DATA[v.d].groups;if(v.to!==null&&v.to<gs.length&&!(v.rem&&v.to<0))return v.to;if(v.rem)return 0;if(!v.cf)for(var i=0;i<gs.length;i++)if(isPend(gs[i]))return i;return -1;}
+  function putIn(x){
+    var gs=DATA[v.d].groups,k=slot(),t=gs[k];
+    if(v.t==='alt')t.alts.push(x);
+    else if(t)putByTime(t.items,x);
+    else{t={name:x.n,kind:'',items:[x],alts:[],notes:[]};for(k=0;k<gs.length;k++)if(isPend(gs[k])||(x.s&&gs[k].items[0].s>x.s))break;gs.splice(k,0,t);}
+    return t;
+  }
+  function finish(t){var gs=DATA[v.d].groups;st.day=v.d;if(st.tab!=='day')st.tab='day';st.open={};gs.forEach(function(x,k){st.open[v.d+'-'+k]=x===t;});st.bk={};st.adding={};saveDays();closeSheet2();render();
+    var el=document.querySelectorAll('#body [data-drag=group]')[gs.indexOf(t)];if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});return null;}
   if(src){var p0=parsePlace(src.q);v.q=p0.q!==src.n?p0.q:'';v.u=src.u||p0.u;}
   S2={k:'stop'};
   function draw(){
@@ -1664,11 +1677,15 @@ function openStop(di,gi,o){
       var i=h('input',{type:'time',value:v[k],'aria-label':l}),s=h('span',{},[txt()]),w=h('label',{'class':cls+(v[k]?'':' mt')},[s,i]);
       var up=function(){v[k]=i.value;s.textContent=txt();w.classList.toggle('mt',!i.value);};i.addEventListener('input',up);i.addEventListener('change',up);
       i.addEventListener('click',function(){try{i.showPicker&&i.showPicker();}catch(e){}});return w;};
-    var own=null;
-    if(!o){var sel=h('select',{'aria-label':'新增到哪個地點'},DATA[di].groups.map(function(x,i){var op=h('option',{value:String(i)},[x.name]);if(i===gi)op.selected=true;return op;}));sel.addEventListener('change',function(){gi=+sel.value;draw();});own=h('label',{'class':'cap2'},[h('span',{},['新增到：'+g.name+' ⌄']),sel]);}
+    var own=null,ds=h('select',{'aria-label':'日期'},DATA.map(function(x,i){var op=h('option',{value:String(i)},[x.md+' 週'+x.wd+(x.city!=='bkk'?'　芭達雅':'　曼谷')]);if(i===v.d)op.selected=true;return op;}));
+    ds.addEventListener('change',function(){v.d=+ds.value;v.to=null;draw();});
+    var dsel=h('label',{'class':'kpcur dsel'},[h('span',{},[DATA[v.d].md+' ⌄']),ds]);
+    if(!o||v.d!==di){var tgs=DATA[v.d].groups,to=slot(),opts=tgs.map(function(x,i){return [i,x.name];});if(!v.rem)opts.push([-1,'獨立行程']);
+      var sel=h('select',{'aria-label':'放到哪個地點'},opts.map(function(x){var op=h('option',{value:String(x[0])},[x[1]]);if(x[0]===to)op.selected=true;return op;}));sel.addEventListener('change',function(){v.to=+sel.value;draw();});
+      own=h('label',{'class':'cap2'},[h('span',{},['放到：'+(to<0?'獨立行程':tgs[to].name)+' ⌄']),sel]);}
     else if(gn!==null){var ti=h('input',{type:'text','aria-label':'標題',value:v.g,placeholder:'標題',autocomplete:'off'});ti.addEventListener('input',function(){v.g=ti.value;});own=h('label',{'class':'cap2 ed'},[h('em',{},['標題']),ti,PENCIL()]);}
     showSheet2(o?'編輯行程':'新增行程',[
-      h('div',{'class':'kptop'},[xClose(),h('div',{'class':'kpseg',role:'group','aria-label':'類型'},[['行程',false],['提醒事項',true]].map(function(x){return h('button',{type:'button','class':v.rem===x[1]?'on':'','aria-pressed':String(v.rem===x[1]),onclick:function(){v.rem=x[1];draw();}},[x[0]]);})),h('span',{'class':'kpcur st'},[d.md])]),
+      h('div',{'class':'kptop'},[xClose(),h('div',{'class':'kpseg',role:'group','aria-label':'類型'},[['行程',false],['提醒事項',true]].map(function(x){return h('button',{type:'button','class':v.rem===x[1]?'on':'','aria-pressed':String(v.rem===x[1]),onclick:function(){v.rem=x[1];draw();}},[x[0]]);})),dsel]),
       tpick('s','開始時間','kpamt tbig',function(){return v.s||'--:--';}),
       h('div',{'class':'caps'},[tpick('e','結束時間','cap2',function(){return (v.e?'結束 '+v.e:'結束時間')+' ⌄';}),own]),
       h('div',{'class':'tcks',role:'group','aria-label':'狀態'},[
@@ -1695,6 +1712,15 @@ function openStop(di,gi,o){
     else{neu={n:n,d:m,q:q};if(v.s){neu.s=v.s;neu.e=v.e||null;}}
     if(lk)neu.u=lk;
     var f=null;if(o){f=findStop(o);if(!f)return GONE;}
+    if(!o)return finish(putIn(neu));
+    if(v.d!==di){
+      if(o.kind==='alt'||f.arr.length>1)f.arr.splice(f.i,1);
+      else{
+        if(gs.length===1)return DATA[di].md+' 只剩這個行程，不能移走。';
+        var ho=gs[f.gi>0?f.gi-1:1];ho.alts=ho.alts.concat(f.g.alts);ho.notes=(ho.notes||[]).concat(f.g.notes||[]);gs.splice(f.gi,1); /* 提醒事項留在原本那天 */
+      }
+      return finish(putIn(neu));
+    }
     if(o&&o.kind===v.t){
       if(v.t==='item'){if(gn!==null)f.g.name=v.g.trim()||n;else f.g.name=n;}
       f.arr[f.i]=neu;
@@ -1927,7 +1953,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.2';
+var PAGE_VER='v5.3';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
