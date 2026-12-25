@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798200746">
+<meta name="app-build" content="1798201151">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -958,6 +958,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media (min-width:1000px){.bz-side .blk .v{font-size:15px;white-space:nowrap}.bz-ck .who:has(>:nth-child(3)){gap:4px}.bz-ck .who:has(>:nth-child(3)) .pck{padding:0 6px;gap:4px;font-size:12px}}
 @media (min-width:1000px){.bz-side .blk>*{min-width:max-content!important}}
 @media (min-width:1000px){.bz-bh[draggable]{cursor:grab}.bz-bh.lift{opacity:.4}.bz-bh.swp,.bz-bc.swp{background:color-mix(in srgb,var(--accent) 12%,var(--card))}.bz-bh.swp{box-shadow:inset 0 3px 0 var(--accent)}.sheet2:not(.kp):has(.sw-l,.sw-u){width:520px}}
+@media (min-width:1000px){.bz-tl{display:flex;align-items:center;white-space:nowrap}.bz-tl select{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-radius:16px;padding:0 10px;background:var(--key);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-overflow:ellipsis}.bz-tl select:hover{border-color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -1226,13 +1227,24 @@ document.addEventListener('pointerdown',function(e){if(st.pop&&!e.target.closest
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh2.hidden)popClose();});
 window.addEventListener('resize',function(){var q=document.querySelector('.bz-bdp');if(q&&st.pop)popPut(q);});
 st.bpend=true;try{st.bpend=localStorage.getItem('tripDeskPendTH')!=='0';}catch(e){}
+/* 小視窗裡直接換標題 */
+function popTitle(di,gi,ii){
+  var gs=DATA[di].groups,sig=J(gs),it=gs[gi].items[ii],opts=gs.map(function(x,i){return [i,x.name];});
+  if(gs[gi].items.length>1||gs[gi].name!==it.n)opts.push([-1,'獨立行程（自己一個標題）']);
+  var s=h('select',{'aria-label':'換到哪個標題'},opts.map(function(x){var o=h('option',{value:String(x[0])},[x[1]]);if(x[0]===gi)o.selected=true;return o;}));
+  s.addEventListener('change',function(){
+    var g=DATA[di].groups,k=+s.value;if(J(g)!==sig){popClose();render();return window.alert('行程剛剛被更新過，請再選一次。');}
+    var x=g[gi].items[ii];if(isPend(g[gi])&&x.s&&!isConf(x)&&(k<0||!isPend(g[k]))){x.st=x.bk?'booked':'plan';delete x.bk;}
+    var t=regroup(di,{g:g[gi],arr:g[gi].items,i:ii},x,k,'item');st.pop=null;st.open={};saveDays();render();toast('已移到「'+t.name+'」');});
+  return s;
+}
 function boardItem(di,gi,g,it,ii){
   var ed=canEdit(),key=DATA[di].iso+'|'+gi+'|'+it.n+'|'+it.s,op=st.pop===key,tg=function(){popTg(key,di);};
   POPS[key]=function(){return [
     h('div',{'class':'bz-ph'},[h('b',{},[it.n]),h('button',{type:'button','class':'bz-x','aria-label':'關閉',onclick:popClose},[ico(P_X,'currentColor',16)])]),
     h('div',{'class':'bz-mk'},[isConf(it)?okMark():h('span',{'class':'badge o'},['待定']),isConf(it)?h('span',{},['已確認']):null,isBk(it)?h('span',{'class':'badge'},['有訂位']):null,nowChip(di,g)]),
     it.s?h('div',{},['時間　'+span(it)]):null,
-    g.items.length>1&&!isPend(g)?h('div',{},['地點　'+g.name]):null,
+    h('div',{'class':'bz-tl'},['標題　',ed?popTitle(di,gi,ii):g.name]),
     it.k||it.m?h('p',{},[memo(it)]):null,
     h('div',{'class':'bz-ac'},[ed?h('button',{type:'button',onclick:function(){popClose();st.day=di;openTap(di,gi,'item',ii);}},['編輯']):null,h('a',{href:mapHref(it),target:'_blank',rel:'noopener','aria-label':'在 Google 地圖開啟 '+it.n},[ico(P_PIN,'currentColor',14),'地圖'])])];};
   var a=h('div',{'class':'bz-bi'+(op?' bz-an':''),draggable:ed?'true':null,'data-g':String(gi),'data-i':String(ii)},[
@@ -2344,6 +2356,15 @@ function tick(on,yes,no,label,off,cb){
     h('i',{},on&&!off?[ico('<path d="M5 12.5l4.5 4.5L19 7"/>','var(--hdr-fg)',14)]:[]),h('span',{},[on||off?yes:no])]);
 }
 function putByTime(arr,it){var at=arr.length;for(var i=0;it.s&&i<arr.length;i++)if(!arr[i].s||arr[i].s>it.s){at=i;break;}arr.splice(at,0,it);}
+/* 把一項換到同一天的另一個標題；k<0＝自己一個標題。原標題空了就拿掉，提醒事項跟著走 */
+function regroup(di,f,neu,k,type){
+  var gs=DATA[di].groups,t=k<0?null:gs[k],s=f.g;
+  f.arr.splice(f.i,1);
+  if(!t){t={name:neu.n,kind:'',items:[],alts:[],notes:[]};var a=0;for(;a<gs.length;a++)if(isPend(gs[a])||(neu.s&&gs[a]!==s&&gs[a].items[0]&&gs[a].items[0].s>neu.s))break;gs.splice(a,0,t);}
+  if(type==='alt')t.alts.push(neu);else putByTime(t.items,neu);
+  if(!s.items.length){t.alts=t.alts.concat(s.alts);t.notes=(t.notes||[]).concat(s.notes||[]);gs.splice(gs.indexOf(s),1);}
+  return t;
+}
 function openStop(di,gi,o){
   var d=DATA[di],src=null,gn=null;
   if(o){var f0=findStop(o);if(!f0){closeSheet2();render();return;}src=f0.arr[f0.i];if(o.kind==='item'&&f0.g.name!==src.n)gn=f0.g.name;}
@@ -2389,10 +2410,19 @@ function openStop(di,gi,o){
     var own=null,ds=h('select',{'aria-label':'日期'},DATA.map(function(x,i){var op=h('option',{value:String(i)},[x.md+' 週'+x.wd+(x.city!=='bkk'?'　芭達雅':'　曼谷')]);if(i===v.d)op.selected=true;return op;}));
     ds.addEventListener('change',function(){v.d=+ds.value;v.to=null;draw();});
     var dsel=h('label',{'class':'kpcur dsel'},[h('span',{},[DATA[v.d].md+' ⌄']),ds]);
-    if(!o||v.d!==di){var tgs=DATA[v.d].groups,to=slot(),opts=tgs.map(function(x,i){return [i,x.name];});if(!v.rem)opts.push([-1,'獨立行程']);
-      var sel=h('select',{'aria-label':'放到哪個地點'},opts.map(function(x){var op=h('option',{value:String(x[0])},[x[1]]);if(x[0]===to)op.selected=true;return op;}));sel.addEventListener('change',function(){v.to=+sel.value;draw();});
-      own=h('label',{'class':'cap2'},[h('span',{},['放到：'+(to<0?'獨立行程':tgs[to].name)+' ⌄']),sel]);}
-    else if(gn!==null){var ti=h('input',{type:'text','aria-label':'標題',value:v.g,placeholder:'標題',autocomplete:'off'});ti.addEventListener('input',function(){v.g=ti.value;});own=h('label',{'class':'cap2 ed'},[h('em',{},['標題']),ti,PENCIL()]);}
+    /* 標題：選那一天的任何一個標題；同一個標題可以改名 */
+    var tgs=DATA[v.d].groups,fc=o&&v.d===di?findStop(o):null,cur=fc?fc.gi:-9,to=o&&v.d===di&&v.to===null?cur:slot(),alone=fc&&gn===null&&o.kind==='item';
+    if(v.ren&&to===cur){var ti=h('input',{type:'text','aria-label':'標題',value:v.g,placeholder:'標題',autocomplete:'off'});ti.addEventListener('input',function(){v.g=ti.value;});own=h('label',{'class':'cap2 ed'},[h('em',{},['標題']),ti,PENCIL()]);if(v.ren===1){v.ren=2;setTimeout(function(){ti.focus();},0);}}
+    else{
+      var opts=tgs.map(function(x,i){return [String(i),x.name];});if(!v.rem&&!alone)opts.push(['-1','獨立行程（自己一個標題）']);if(to===cur&&gn!==null)opts.push(['r','✎ 改這個標題的名稱']);
+      var sel=h('select',{'aria-label':'放到哪個標題'},opts.map(function(x){var op=h('option',{value:x[0]},[x[1]]);if(x[0]===String(to))op.selected=true;return op;}));
+      sel.addEventListener('change',function(){
+        if(sel.value==='r'){v.ren=1;v.to=null;draw();return;}
+        v.to=+sel.value;v.ren=0;v.tn=v.to<0?null:tgs[v.to].name;
+        if(fc&&isPend(fc.g)&&v.s&&!v.rem&&(v.to<0||!isPend(tgs[v.to])))v.cf=true; /* 待定放進標題＝確認 */
+        draw();});
+      own=h('label',{'class':'cap2'},[h('em',{},['標題']),h('span',{},[(to<0?'獨立行程':to===cur&&gn!==null?v.g:tgs[to].name)+' ⌄']),sel]);
+    }
     showSheet2(o?'編輯行程':'新增行程',[
       h('div',{'class':'kptop'},[xClose(),h('div',{'class':'kpseg',role:'group','aria-label':'類型'},[['行程',false],['提醒事項',true]].map(function(x){return h('button',{type:'button','class':v.rem===x[1]?'on':'','aria-pressed':String(v.rem===x[1]),onclick:function(){v.rem=x[1];draw();}},[x[0]]);})),dsel]),
       tpick('s','開始時間','kpamt tbig',function(){return v.s||'--:--';}),
@@ -2429,6 +2459,12 @@ function openStop(di,gi,o){
         var ho=gs[f.gi>0?f.gi-1:1];ho.alts=ho.alts.concat(f.g.alts);ho.notes=(ho.notes||[]).concat(f.g.notes||[]);gs.splice(f.gi,1); /* 提醒事項留在原本那天 */
       }
       return finish(putIn(neu));
+    }
+    if(v.to!==null){ /* 同一天換到別的標題 */
+      var k=v.to;if(k>=0&&(!gs[k]||gs[k].name!==v.tn))k=gs.findIndex(function(x){return x.name===v.tn;});
+      if(v.to>=0&&k<0)return '那個標題剛剛被改過，請重新選一次。';
+      if(v.t==='alt'&&k<0)k=f.gi;
+      if(k!==f.gi)return finish(regroup(di,f,neu,k,v.t));
     }
     if(o&&o.kind===v.t){
       if(v.t==='item'){if(gn!==null)f.g.name=v.g.trim()||n;else f.g.name=n;}
@@ -2498,7 +2534,7 @@ var DRAG=null;
     if(DRAG||st.tab!=='day'||!canEdit()||(e.button&&e.button!==0)||e.isPrimary===false)return;
     if(e.target.closest('a,.add,.xb,.bk-toggle'))return;
     var el=e.target.closest('[data-drag]'),own=el,list=null;
-    while(el&&root.contains(el)){list=el.parentNode;if(list.querySelectorAll(':scope>[data-drag]').length>1||(el.getAttribute('data-drag')==='item'&&isPend(DATA[st.day].groups[+list.getAttribute('data-g')])&&DATA[st.day].groups.length>1))break;el=list.closest('[data-drag]');} /* 只有一項時，改拖整個地點 */
+    while(el&&root.contains(el)){list=el.parentNode;if(list.querySelectorAll(':scope>[data-drag]').length>1||(el.getAttribute('data-drag')==='item'&&DATA[st.day].groups.length>1))break;el=list.closest('[data-drag]');} /* 只有一項時，改拖整個地點 */
     if(!own||!root.contains(own))return;
     if(!el||!root.contains(el))el=null;
     wait={own:own,id:e.pointerId,x:e.clientX,y:e.clientY,el:el,list:list};
@@ -2662,7 +2698,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.6';
+var PAGE_VER='v5.6.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
