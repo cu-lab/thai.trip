@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798201151">
+<meta name="app-build" content="1798202696">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -762,6 +762,7 @@ button{-webkit-tap-highlight-color:transparent}
 .td-r i{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}.td-r i svg{visibility:hidden}.td-r.on i{background:var(--btn);border-color:var(--btn)}.td-r.on i svg{visibility:visible}
 .td-r b{font-size:14px;font-weight:500;letter-spacing:-.03em}.td-r span{font-size:14px;line-height:20px;font-weight:600}.td-r small{display:block;font-size:12px;line-height:18px;font-weight:400;color:var(--sub)}
 .td-b{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--bg);box-shadow:0 48px 0 var(--bg);z-index:2}.td-b button{flex:none}
+.p28{padding:0 16px 14px;margin-top:8px;border-radius:16px;background:var(--card)}.p28 .td-h{margin:0;padding:12px 0 4px;font-size:13px;color:var(--sub)}.p28 p{margin:0;font-size:15px;line-height:24px;font-weight:600}.p28 p b{font-weight:500;letter-spacing:-.03em;margin-right:10px}.p28 small{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--sub)}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -1747,42 +1748,6 @@ async function runSheet(){
     render();
   }catch(e){alert('加入沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
-/* 2026-12-25：Dib Bangkok／Ekkamai 順遊，加進 12/28；只新增、不刪不改原本的 */
-var ADD1228={id:'2026-12-28-ekkamai',iso:'2026-12-28',items:[
- {x:'F.I.X',n:'F.I.X. Ekkamai',k:'精品咖啡＋酸種麵包早午餐，離 BTS Ekkamai 約 3 分鐘\n建議時間；週一 07:00–16:00',s:'09:00',e:'09:45',q:'F.I.X. Ekkamai Bangkok'},
- {x:'Dib Bangkok',n:'Dib Bangkok',k:'當代藝術博物館，Sukhumvit 40\n建議時間；週一 10:00–19:00',s:'10:00',e:'11:30',q:'Dib Bangkok'},
- {x:'KEEN HOUSE',n:'A KEEN HOUSE',k:'韓系玻璃屋咖啡廳，和 Dib 同一條巷子，樓上有小藝廊\n建議時間；週一 09:00–17:30',s:'11:40',e:'12:20',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'},
- {x:'Kao Piak Sen',n:'Kao Piak Sen（Ekkamai Corner）',k:'越南料理，BTS Ekkamai 4 號出口的 APAC Tower\n點：冬蔭豬肋骨粉、蛋黃咖啡、炸米卷\n建議時間；週一 11:00–21:00；和牛肉麵二選一',s:'12:30',e:'13:30',q:'Kao Piak Sen Ekkamai Corner Bangkok'},
- {x:'Cone Number 9',n:'Cone Number 9 : Coffee & Clay',k:'庭院咖啡＋手工陶器，可以買陶杯\n點：Rose Yuzu Americano、Camo Coffee\n建議時間；週一 09:00–18:00；和 CentralWorld 二選一',s:'14:00',e:'15:00',q:'Cone Number 9 Coffee & Clay Bangkok'},
- {x:'So Delicious',n:'Why So Delicious - YSD.bkk',k:'創意日式居酒屋，฿400–800\n建議時間；週一 17:00–24:00；和 Phed Mark 二選一',s:'17:30',e:'19:00',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'}],
-alts:[
- {x:'Featherstone',n:'Featherstone Bistro Café',d:'復古藥劑師風餐廳＋選物，฿400–600，建議訂位；可代替 YSD 當晚餐。週一 11:30–22:00',q:'Featherstone Bistro Cafe Ekkamai 12 Bangkok'},
- {x:'EICH',n:'EICH.bkk',d:'新開的烘焙咖啡廳，可頌有名，฿200–400。週一 08:00–22:00',q:'Eich.bkk Ekkamai Bangkok'},
- {x:'Tealily',n:'Tealily Café Ekkamai',d:'日式木屋抹茶店。週一 11:00–17:30；抹茶／焙茶太妃派只有週末和假日有',q:'Tealily Cafe Ekkamai Bangkok'},
- {x:'Kaizen',n:'Kaizen Coffee Ekamai',d:'早午餐，招牌 Thai Tea Espresso Cloud；離 BTS 較遠。週一 07:30–16:30',q:'Kaizen Coffee Ekamai Bangkok'}]};
-async function runAdd1228(){
-  var A=ADD1228,sec=document.getElementById('fbAdminSec');
-  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
-  try{
-    var m=await SYNC.db.doc('data/import-'+A.id).get();if(m.exists)return;
-    var di=DATA.findIndex(function(d){return d.iso===A.iso;}),d=DATA[di],have=[];
-    d.groups.forEach(function(g){g.items.concat(g.alts).forEach(function(i){have.push(String(i.n).toLowerCase());});});
-    var nw=function(i){return !have.some(function(n){return n.indexOf(i.x.toLowerCase())>=0;});},its=A.items.filter(nw),als=A.alts.filter(nw),n=its.length+als.length;
-    if(n&&!confirm('要把 Dib Bangkok／Ekkamai 順遊加進 12/28 嗎？\n\n待定行程 '+its.length+' 項、提醒事項 '+als.length+' 項，對方也會看到。\n\n原本的行程不會刪、也不會改。'))return;
-    if(n){
-      await SYNC.db.doc('data/backup-'+A.id).set({at:Date.now(),days:[{iso:d.iso,d:clone(dayDoc(d))}]});
-      d=DATA[di];var p=null;d.groups.forEach(function(g){if(isPend(g))p=g;});
-      if(!p){p={name:'待定行程',kind:'建議時間',items:[],alts:[],notes:[]};d.groups.push(p);}
-      its.forEach(function(i){putByTime(p.items,{n:i.n,k:i.k,s:i.s,e:i.e,st:'tbd',q:i.q});});
-      als.forEach(function(i){p.alts.push({n:i.n,d:i.d,q:i.q});});
-      sync();
-      await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
-    }
-    await SYNC.db.doc('data/import-'+A.id).set({at:Date.now(),n:n});
-    if(n){st.day=di;st.open={};DATA[di].groups.forEach(function(g,k){st.open[di+'-'+k]=isPend(g);});}
-    render();
-  }catch(e){alert('加入沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
-}
 /* ---------- 兩天行程對調 ---------- */
 var P_SWAP='<path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/>',TOAST=null;
 function dayCont(d){return clone({title:d.title,tip:d.tip,groups:d.groups});}
@@ -1872,6 +1837,73 @@ async function runLunch(){
     await SYNC.db.doc('data/import-'+id).set({at:Date.now(),n:done?2:0});
     if(done){render();toast('午餐已對調：12/28 牛肉麵、12/29 船麵');}
   }catch(e){alert('午餐對調沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+}
+/* 使用者 12/25 指定：12/28 把推薦的路線一、二合成一條順路的，建議放在各標題底下（取代原本的 Ekkamai 匯入） */
+var PLAN28={id:'2026-12-28-plan',iso:'2026-12-28',title:'Ekkamai 咖啡陶器｜Dib Bangkok　居酒屋',
+ tip:'Dib 先上官網訂 13:00 或 13:30。A KEEN HOUSE 17:30 關，16:00 左右要到。按摩改 20:00，晚餐不用趕。',
+ groups:[
+ {name:'Ekkamai 巷弄',kind:'咖啡・選物',items:[{m:/^cone number 9/i,n:'Cone Number 9 : Coffee & Clay',k:'庭院咖啡，可以買手工陶杯；點玫瑰柚子美式\n怎麼去：BTS Ekkamai 站叫車進巷；週一 09:00–18:00',s:'10:00',e:'11:30',st:'plan',q:'Cone Number 9 Coffee & Clay Bangkok'}],alts:[
+   {m:/^kaizen/i,n:'Kaizen Coffee Ekamai',d:'想吃豐盛早午餐就換這家；點泰奶濃縮奶蓋。週一 07:30–16:30',q:'Kaizen Coffee Ekamai Bangkok'},
+   {m:/^wattana/i,n:'Wattana Panich 牛肉麵',d:'就在 Cone Number 9 旁邊，可以代替 Kao Piak Sen 當午餐。10:00–19:00',q:'Wattana Panich Bangkok'},
+   {m:/^tealily/i,n:'Tealily Café Ekkamai',d:'抹茶；週一 11:00–17:30，沒有香蕉太妃派',q:'Tealily Cafe Ekkamai Bangkok'},
+   {m:/^eich/i,n:'EICH.bkk',d:'可頌、烘焙甜點；08:00–22:00',q:'Eich.bkk Ekkamai Bangkok'}]},
+ {name:'BTS Ekkamai 午餐',kind:'午餐',items:[{m:/^kao piak sen/i,n:'Kao Piak Sen（Ekkamai Corner）',k:'泰越料理，可以邊吃邊看 BTS；點冬蔭豬肋骨粉、炸米卷、蛋黃咖啡\n怎麼去：BTS Ekkamai 站 4 號出口；11:00–21:00',s:'11:50',e:'13:00',st:'plan',q:'Kao Piak Sen Ekkamai Corner Bangkok'}],alts:[
+   {m:/^phed mark/i,n:'Phed Mark 打拋飯',d:'也在 BTS Ekkamai 站旁，午餐可以換這家；很辣。10:00–19:00',q:'Phed Mark Bangkok'},
+   {m:/^f\.i\.x/i,n:'F.I.X. Ekkamai',d:'BTS 旁的精品咖啡，提早到可以先坐；週一 07:00–16:00',q:'F.I.X. Ekkamai Bangkok'}]},
+ {name:'Dib Bangkok（Sukhumvit 40）',kind:'看展・下午茶',items:[
+   {m:/^dib bangkok(?!.*→)/i,n:'Dib Bangkok',k:'當代藝術博物館，留 2–2.5 小時；看三層展廳、The Chapel、雕塑庭院\n怎麼去：從 Ekkamai Corner 叫車 3–5 分鐘；10:00–19:00',s:'13:15',e:'15:45',st:'plan',q:'Dib Bangkok'},
+   {m:/keen house/i,n:'A KEEN HOUSE',k:'玻璃屋咖啡，同一條巷子，走路或叫車 2–3 分鐘\n09:00–17:30',s:'16:00',e:'17:20',st:'plan',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'}],alts:[
+   {m:/^watthu/i,n:'Watthu-Dib 餐酒館',d:'Dib 館內，不用門票；輕食、咖啡、調酒',q:'Watthu-Dib Bistro & Bar Bangkok'},
+   {m:/straight up/i,n:'Straight Up 日落場（James Turrell）',d:'要另外買票，時間以官網為準；要看的話，晚餐和按摩都往後移',q:'Dib Bangkok'}]},
+ {name:'Ekkamai 晚餐',kind:'居酒屋',items:[{m:/so delicious/i,n:'Why So Delicious - YSD.bkk',k:'創意日式居酒屋，฿400–800\n怎麼去：從 KEEN HOUSE 叫車；週一 17:00–24:00',s:'17:50',e:'19:20',st:'plan',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'}],alts:[
+   {m:/^featherstone/i,n:'Featherstone Bistro Café',d:'復古餐廳＋選物，想吃西餐就換這家，建議訂位；11:30–22:00',q:'Featherstone Bistro Cafe Ekkamai 12 Bangkok'}]}]};
+function plan28Make(){
+  var di=DATA.findIndex(function(d){return d.iso===PLAN28.iso;}),d=DATA[di],pool=[],pend=null,spa=[],moved=[];
+  d.groups.forEach(function(g){g.items.forEach(function(x){pool.push({x:clone(x),g:g,alt:false,pend:isPend(g)});});g.alts.forEach(function(x){pool.push({x:clone(x),g:g,alt:true,pend:isPend(g)});});if(isPend(g)&&!pend)pend={name:g.name,kind:g.kind,items:[],alts:[],notes:[]};});
+  if(!pend)pend={name:'待定行程',kind:'建議時間',items:[],alts:[],notes:[]};
+  d.groups.forEach(function(g){pend.notes=pend.notes.concat(g.notes||[]);});
+  var take=function(re){var h=pool.filter(function(o){return re.test(o.x.n);});pool=pool.filter(function(o){return h.indexOf(o)<0;});return h;};
+  var gs=PLAN28.groups.map(function(g){return {name:g.name,kind:g.kind,notes:[],items:g.items.map(function(p){
+      var bk=take(p.m).filter(function(o){return !o.alt&&isBk(o.x);})[0],o=clone({n:p.n,k:p.k,s:p.s,e:p.e,st:p.st,q:p.q});if(bk)o=bk.x; /* 已訂位的保留原本時間 */return o;}),
+    alts:g.alts.map(function(p){var bk=take(p.m).filter(function(o){return !o.alt&&isBk(o.x);})[0];if(bk){pend.items.push(bk.x);return null;}return {n:p.n,d:p.d,q:p.q};}).filter(Boolean)};});
+  pool.forEach(function(o){
+    if(o.alt){pend.alts.push(o.x);return;}
+    if(/^let.?s relax/i.test(o.x.n)&&!o.pend){if(o.x.s==='19:30'&&!isBk(o.x))o.x.s='20:00';spa.push({name:o.g.name,kind:o.g.kind,items:[o.x],alts:[],notes:[]});return;}
+    if(isBk(o.x)&&!o.pend){spa.push({name:o.g.name,kind:o.g.kind,items:[o.x],alts:[],notes:[]});return;}
+    if(!o.pend){moved.push(o.x.n);o.x.st='tbd';}
+    putByTime(pend.items,o.x);
+  });
+  gs=gs.concat(spa).map(function(g,i){return [g,i];}).sort(function(a,b){var x=a[0].items[0].s,y=b[0].items[0].s;return x<y?-1:x>y?1:a[1]-b[1];}).map(function(z){return z[0];});
+  if(pend.items.length)gs.push(pend);else if(pend.alts.length)gs[0].alts=gs[0].alts.concat(pend.alts);
+  return {di:di,groups:gs,moved:moved};
+}
+async function runPlan28(){
+  var A=PLAN28,sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{var m=await SYNC.db.doc('data/import-'+A.id).get();if(m.exists)return;}catch(e){return;}
+  if(!sh2.hidden)return;
+  var P=plan28Make(),di=P.di,sig=J(DATA[di].groups);
+  var ok=h('button',{type:'button','class':'btn-s'},['換成這個行程']);
+  ok.addEventListener('click',async function(){
+    ok.disabled=true;
+    try{
+      var old=clone(dayDoc(DATA[di]));
+      await SYNC.db.doc('data/backup-'+A.id).set({at:Date.now(),days:[{iso:A.iso,d:old}]});
+      if(J(DATA[di].groups)!==sig){closeSheet2();window.alert('行程剛剛有更新，請重新整理網頁再試一次。');return;}
+      DATA[di].groups=P.groups;DATA[di].title=A.title;DATA[di].tip=A.tip;sync();
+      await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+      await SYNC.db.doc('data/import-'+A.id).set({at:Date.now(),n:1});
+      closeSheet2();st.day=di;st.tab='day';st.open={};st.pop=null;render();
+      var now=J(dayDoc(DATA[di]));
+      toast('12/28 已換好','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('換好之後行程又有更新，沒辦法直接復原。');DATA[di].title=old.title;DATA[di].tip=old.tip;DATA[di].groups=clone(old.groups);st.open={};saveDays();render();toast('已復原');});
+    }catch(e){ok.disabled=false;alert('沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+  });
+  S2={k:'stop'};
+  showSheet2('12/28 新行程',[h('div',{'class':'sh-top'},[h('h2',{},['12/28 換成這樣']),xClose()])].concat(P.groups.filter(function(g){return !isPend(g);}).map(function(g){
+      return h('div',{'class':'p28'},[h('h3',{'class':'td-h'},[g.name])].concat(g.items.map(function(x){return h('p',{},[h('b',{},[x.s+(x.e?'–'+x.e:'')]),x.n]);}),g.alts.length?[h('small',{},['建議：'+g.alts.map(function(a){return a.n;}).join('、')])]:[]));}),
+    [P.moved.length?h('p',{'class':'sw-p'},['移到待定，不會刪：'+P.moved.join('、')]):null,
+    h('div',{'class':'sw-b td-b'},[ok,h('button',{type:'button','class':'sw-2',onclick:closeSheet2},['先不要'])])]));
+  await new Promise(function(r){var t=setInterval(function(){if(sh2.hidden){clearInterval(t);r();}},300);});
 }
 /* 使用者 12/25 指定：12/27 改成 HARUDOT → 嵩越路 → ICONSIAM，並清掉整趟重複的行程（先列清單給她勾） */
 var TIDY={id:'2026-12-27-tidy',iso:'2026-12-27',title:'HARUDOT｜嵩越路　ICONSIAM',
@@ -1976,7 +2008,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runAdd1228).then(runLunch).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runPlan28).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2698,7 +2730,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.6.1';
+var PAGE_VER='v5.6.2';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
