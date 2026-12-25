@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798199746">
+<meta name="app-build" content="1798200746">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -747,6 +747,21 @@ button{-webkit-tap-highlight-color:transparent}
 .cbn{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:-.03em;color:var(--sub)}
 .cbn.on{background:var(--btn)}
 .kpcur.dsel::after{display:none}.kpcur.dsel select{z-index:1}
+/* 兩天對調 */
+.dk2{display:flex;gap:8px;flex:none}.dkb.o{background:none;color:var(--onDark);box-shadow:inset 0 0 0 1px var(--onDark)}
+.sw-l{display:flex;flex-direction:column;border-radius:20px;background:var(--card);overflow:hidden;margin-top:8px}
+.sw-r{display:grid;grid-template-columns:6px 48px 32px minmax(0,1fr) 18px;gap:8px;align-items:center;min-height:52px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.sw-r:last-child{border-bottom:0}
+.sw-r:active,.sw-r:hover{background:var(--key)}.sw-r i{height:24px;border-radius:3px}.sw-r b{font-size:17px;font-weight:500;letter-spacing:-.03em}.sw-r small{font-size:12px;color:var(--sub)}.sw-r span{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sw-r svg{color:var(--sub)}
+.sw-p{margin:12px 0 0;font-size:13px;line-height:20px;color:var(--sub)}.sw-u{margin:8px 0 16px;padding:12px 16px 12px 32px;border-radius:14px;background:var(--card);font-size:14px;line-height:22px}
+.sw-b{display:flex;flex-direction:column;gap:8px}.sw-b button{width:100%;height:48px;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer}.sw-2{border:1px solid var(--line);background:var(--key);color:var(--ink)}
+.tst{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:8px 8px 8px 20px;min-height:48px;border-radius:24px;background:var(--btn);color:var(--btnInk);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px rgba(17,14,15,.24)}
+.tst span{padding-right:12px;overflow:hidden;text-overflow:ellipsis}.tst button{height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--btnInk);color:var(--btn);font:inherit;cursor:pointer}
+/* 整理清單 */
+.td-h{margin:20px 0 8px;font-size:14px;line-height:20px;font-weight:600}
+.td-r{display:grid;grid-template-columns:22px 44px minmax(0,1fr);gap:10px;align-items:center;min-height:52px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.td-r:last-child{border-bottom:0}
+.td-r i{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}.td-r i svg{visibility:hidden}.td-r.on i{background:var(--btn);border-color:var(--btn)}.td-r.on i svg{visibility:visible}
+.td-r b{font-size:14px;font-weight:500;letter-spacing:-.03em}.td-r span{font-size:14px;line-height:20px;font-weight:600}.td-r small{display:block;font-size:12px;line-height:18px;font-weight:400;color:var(--sub)}
+.td-b{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--bg);box-shadow:0 48px 0 var(--bg);z-index:2}.td-b button{flex:none}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -942,6 +957,7 @@ button{-webkit-tap-highlight-color:transparent}
 }
 @media (min-width:1000px){.bz-side .blk .v{font-size:15px;white-space:nowrap}.bz-ck .who:has(>:nth-child(3)){gap:4px}.bz-ck .who:has(>:nth-child(3)) .pck{padding:0 6px;gap:4px;font-size:12px}}
 @media (min-width:1000px){.bz-side .blk>*{min-width:max-content!important}}
+@media (min-width:1000px){.bz-bh[draggable]{cursor:grab}.bz-bh.lift{opacity:.4}.bz-bh.swp,.bz-bc.swp{background:color-mix(in srgb,var(--accent) 12%,var(--card))}.bz-bh.swp{box-shadow:inset 0 3px 0 var(--accent)}.sheet2:not(.kp):has(.sw-l,.sw-u){width:520px}}
 </style>
 </head>
 <body>
@@ -1261,11 +1277,17 @@ function boardRows(grid,pend){
   for(var ho=lo;ho<=hi;ho++)add(ho,p2(ho)+':00');
   if(none)add(-1,'時間未定');
 }
+var HD=null; /* 拖日期欄到另一天＝對調 */
+function hdMark(grid,di){[].forEach.call(grid.querySelectorAll('.swp'),function(x){x.classList.remove('swp');});if(di>=0)[].forEach.call(grid.querySelectorAll('[data-di="'+di+'"]'),function(x){x.classList.add('swp');});}
 function boardPage(){
   POPS={};
   var di=st.day,d=DATA[di],its=[];d.groups.forEach(function(g){its=its.concat(g.items);});
   var ed=function(){openDayEdit(di);},grid=h('div',{'class':'bz-bd'},[h('div',{'class':'bz-th bz-co'},['時間'])]);
-  DATA.forEach(function(x,i){grid.appendChild(h('button',{type:'button','class':'bz-bh'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[h('span',{'class':'bz-bdd'},[x.md,h('small',{},['週'+x.wd])]),h('span',{'class':'bz-bdt'},[x.title||'（還沒有標題）'])]));});
+  DATA.forEach(function(x,i){var hd=h('button',{type:'button','data-di':String(i),draggable:canEdit()?'true':null,title:canEdit()?'點一下看這天；拖到另一天可以對調':null,'class':'bz-bh'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[h('span',{'class':'bz-bdd'},[x.md,h('small',{},['週'+x.wd])]),h('span',{'class':'bz-bdt'},[x.title||'（還沒有標題）'])]);grid.appendChild(hd);
+    hd.addEventListener('dragstart',function(e){popClose();HD={a:i,b:-1};DRAG={id:'day'};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',x.md);}catch(z){}setTimeout(function(){hd.classList.add('lift');},0);});
+    hd.addEventListener('dragend',function(){HD=null;DRAG=null;pendingR=false;render();});});
+  grid.addEventListener('dragover',function(e){if(!HD)return;var c=e.target.closest('[data-di]'),b=c?+c.getAttribute('data-di'):-1;if(b===HD.a)b=-1;if(b>=0){e.preventDefault();e.dataTransfer.dropEffect='move';}if(b!==HD.b){HD.b=b;hdMark(grid,b);}});
+  grid.addEventListener('drop',function(e){if(!HD||HD.b<0)return;e.preventDefault();var a=HD.a,b=HD.b;HD=null;DRAG=null;pendingR=false;hdMark(grid,-1);setTimeout(function(){trySwap(a,b);},0);});
   grid.appendChild(h('div',{'class':'bz-th bz-ch'},['住宿']));
   for(var i=0;i<DATA.length;){var j=i;while(j<DATA.length&&DATA[j].hotel===DATA[i].hotel&&DATA[j].city===DATA[i].city)j++;
     grid.appendChild(h('div',{'class':'bz-bo',style:'grid-column:span '+(j-i)+';background:var(--block'+(DATA[i].city==='bkk'?'A':'B')+');color:var(--blockInk'+(DATA[i].city==='bkk'?'A':'B')+')'},[h('span',{},[h('b',{},[CITY[DATA[i].city]]),'　'+(DATA[i].hotel||'住宿未填')])]));i=j;}
@@ -1277,7 +1299,7 @@ function boardPage(){
   return h('div',{'class':'pg data bz-bdp'},[
     h('div',{'class':'bz-btop'},[
       h('div',{'class':'bz-b1'},[pgTop('整趟行程',[viewSeg()]),h('div',{'class':'pnum'},[h('div',{'class':'pn'},[d.md,h('span',{'class':'w'},['週'+d.wd])]),h('div',{'class':'pc2'},[h('b',{'data-dl':'1'},[daysLeft()]),h('span',{},[cityDay()])])])]),
-      h('div',{'class':'dk bz-b2'},[h('div',{'class':'k'},['當天重點']),h('div',{'class':'r'},[h('div',{'class':'t'},[h('div',{'class':'v'},[d.title||'（還沒有標題）']),h('div',{'class':'s'},[d.tip||'（還沒有提醒）'])]),canEdit()?dkBtn('編輯',ed,'編輯這天的標題、住宿與行程'):null])]),
+      h('div',{'class':'dk bz-b2'},[h('div',{'class':'k'},['當天重點']),h('div',{'class':'r'},[h('div',{'class':'t'},[h('div',{'class':'v'},[d.title||'（還沒有標題）']),h('div',{'class':'s'},[d.tip||'（還沒有提醒）'])]),canEdit()?dkTwo(di):null])]),
       h('div',{'class':'bz-b3'},[mt2([['已確認',String(its.filter(isConf).length),' / '+its.length+' 項'],['有訂位',String(its.filter(isBk).length),' / '+its.length+' 項']]),dayPills(canEdit()?['新增行程',function(){openStop(di,-1,null);}]:null)])]),
     w]);
 }
@@ -1380,7 +1402,7 @@ function dayPage(){
   return h('div',{'class':'pg data'},[
     pgTop('當天行程',[WIDE.matches?viewSeg():null,rb(time?'改成清單式':'改成時間軸',time?P_LIST:P_TIME,function(){settings.layout=time?'list':'time';saveSettings();render();})]),
     pgNum({d:cityDay(),n:d.md,sm:'週'+d.wd,c:daysLeft(),cd:1,s:'泰國 10 天 9 夜　12/26 – 1/4'}),
-    dkCard('當天重點',d.title||'（還沒有標題）',d.groups.length+' 個地點・'+its.length+' 項行程',canEdit()?dkBtn('編輯',function(){openDayEdit(di);},'編輯這天的標題、住宿與行程'):null),
+    dkCard('當天重點',d.title||'（還沒有標題）',d.groups.length+' 個地點・'+its.length+' 項行程',canEdit()?dkTwo(di):null),
     dayPills(canEdit()?['新增行程',function(){openStop(di,tg,null);}]:null),
     LAY.mt?mt2([['已確認',String(its.filter(isConf).length),' / '+its.length+' 項'],['有訂位',String(its.filter(isBk).length),' / '+its.length+' 項']]):null,
     secT('行程清單'),
@@ -1718,7 +1740,7 @@ var ADD1228={id:'2026-12-28-ekkamai',iso:'2026-12-28',items:[
  {x:'F.I.X',n:'F.I.X. Ekkamai',k:'精品咖啡＋酸種麵包早午餐，離 BTS Ekkamai 約 3 分鐘\n建議時間；週一 07:00–16:00',s:'09:00',e:'09:45',q:'F.I.X. Ekkamai Bangkok'},
  {x:'Dib Bangkok',n:'Dib Bangkok',k:'當代藝術博物館，Sukhumvit 40\n建議時間；週一 10:00–19:00',s:'10:00',e:'11:30',q:'Dib Bangkok'},
  {x:'KEEN HOUSE',n:'A KEEN HOUSE',k:'韓系玻璃屋咖啡廳，和 Dib 同一條巷子，樓上有小藝廊\n建議時間；週一 09:00–17:30',s:'11:40',e:'12:20',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'},
- {x:'Kao Piak Sen',n:'Kao Piak Sen（Ekkamai Corner）',k:'越南料理，BTS Ekkamai 4 號出口的 APAC Tower\n點：冬蔭豬肋骨粉、蛋黃咖啡、炸米卷\n建議時間；週一 11:00–21:00；和船麵二選一',s:'12:30',e:'13:30',q:'Kao Piak Sen Ekkamai Corner Bangkok'},
+ {x:'Kao Piak Sen',n:'Kao Piak Sen（Ekkamai Corner）',k:'越南料理，BTS Ekkamai 4 號出口的 APAC Tower\n點：冬蔭豬肋骨粉、蛋黃咖啡、炸米卷\n建議時間；週一 11:00–21:00；和牛肉麵二選一',s:'12:30',e:'13:30',q:'Kao Piak Sen Ekkamai Corner Bangkok'},
  {x:'Cone Number 9',n:'Cone Number 9 : Coffee & Clay',k:'庭院咖啡＋手工陶器，可以買陶杯\n點：Rose Yuzu Americano、Camo Coffee\n建議時間；週一 09:00–18:00；和 CentralWorld 二選一',s:'14:00',e:'15:00',q:'Cone Number 9 Coffee & Clay Bangkok'},
  {x:'So Delicious',n:'Why So Delicious - YSD.bkk',k:'創意日式居酒屋，฿400–800\n建議時間；週一 17:00–24:00；和 Phed Mark 二選一',s:'17:30',e:'19:00',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'}],
 alts:[
@@ -1749,6 +1771,188 @@ async function runAdd1228(){
     render();
   }catch(e){alert('加入沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
+/* ---------- 兩天行程對調 ---------- */
+var P_SWAP='<path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/>',TOAST=null;
+function dayCont(d){return clone({title:d.title,tip:d.tip,groups:d.groups});}
+function bkIn(i){var a=[];DATA[i].groups.forEach(function(g){g.items.forEach(function(x){if(isBk(x))a.push(x);});});return a;}
+/* 把一天拆成「留下的（有訂位）」和「要走的」 */
+function dayParts(d,keep){
+  var stay=[],go=[];
+  clone(d.groups).forEach(function(g){
+    var s=keep?g.items.filter(isBk):[],r=g.items.filter(function(x){return s.indexOf(x)<0;});
+    if(!s.length){go.push(g);return;}
+    if(!r.length){stay.push(g);return;}
+    stay.push({name:g.name,kind:g.kind,items:s,alts:[],notes:[]});g.items=r;go.push(g);
+  });
+  return {stay:stay,go:go};
+}
+function dayJoin(stay,go){
+  if(!stay.length)return go;
+  var pend=null,out=[];
+  go.concat(stay).forEach(function(g){
+    if(!isPend(g)){out.push(g);return;}
+    if(!pend){pend=g;return;}
+    g.items.forEach(function(x){putByTime(pend.items,x);});pend.alts=pend.alts.concat(g.alts||[]);pend.notes=(pend.notes||[]).concat(g.notes||[]);
+  });
+  out=out.map(function(g,i){return [g,i,g.items[0]?g.items[0].s:''];}).sort(function(a,b){return a[2]<b[2]?-1:a[2]>b[2]?1:a[1]-b[1];}).map(function(x){return x[0];});
+  if(pend)out.push(pend);
+  return out;
+}
+/* 日期、城市、住宿不動；標題、提醒、行程互換。keep＝有訂位的留在原本日期 */
+function swapDays(a,b,keep){
+  var A=DATA[a],B=DATA[b],oa=dayCont(A),ob=dayCont(B),pa=dayParts(A,keep),pb=dayParts(B,keep),ga=dayJoin(pa.stay,pb.go),gb=dayJoin(pb.stay,pa.go);
+  if(!ga.length||!gb.length)return window.alert((ga.length?B:A).md+' 會變成空的，請改用「全部一起對調」。');
+  A.title=ob.title;A.tip=ob.tip;A.groups=ga;B.title=oa.title;B.tip=oa.tip;B.groups=gb;
+  st.open={};st.bk={};st.adding={};st.pop=null;saveDays();render();
+  var sig=J([dayCont(A),dayCont(B)]);
+  toast('已對調 '+A.md+' 和 '+B.md,'復原',function(){
+    if(J([dayCont(DATA[a]),dayCont(DATA[b])])!==sig)return window.alert('對調之後行程又有更新，沒辦法直接復原。可以再對調一次。');
+    [[a,oa],[b,ob]].forEach(function(x){DATA[x[0]].title=x[1].title;DATA[x[0]].tip=x[1].tip;DATA[x[0]].groups=clone(x[1].groups);});
+    st.open={};saveDays();render();toast('已復原');
+  });
+}
+function toast(t,btn,fn){
+  if(TOAST){clearTimeout(TOAST.t);TOAST.el.remove();}
+  var el=h('div',{'class':'tst',role:'status'},[h('span',{},[t]),btn?h('button',{type:'button',onclick:function(){off();fn();}},[btn]):null]),off=function(){el.remove();};
+  document.body.appendChild(el);TOAST={el:el,t:setTimeout(off,btn?10000:2500)};
+}
+/* 選好另一天：沒有訂位就直接換；有訂位先問要不要留在原本日期 */
+function trySwap(a,b){
+  if(a===b)return;
+  var bk=bkIn(a).concat(bkIn(b));
+  if(!bk.length){closeSheet2();swapDays(a,b,false);return;}
+  var A=DATA[a],B=DATA[b],go=function(k){return function(){closeSheet2();swapDays(a,b,k);};};
+  S2={k:'stop'};
+  showSheet2('對調行程',[h('div',{'class':'sh-top'},[h('h2',{},[A.md+' ⇄ '+B.md]),xClose()]),
+    h('p',{'class':'sw-p'},['這兩天有 '+bk.length+' 項有訂位，日期通常不能跟著換：']),
+    h('ul',{'class':'sw-u'},bk.map(function(x){return h('li',{},[(x.s?x.s+'　':'')+x.n]);})),
+    h('div',{'class':'sw-b'},[h('button',{type:'button','class':'btn-s',onclick:go(true)},['有訂位的留在原本日期']),h('button',{type:'button','class':'sw-2',onclick:go(false)},['全部一起對調'])])]);
+}
+function openSwap(a){
+  if(TOAST){clearTimeout(TOAST.t);TOAST.el.remove();TOAST=null;}
+  var A=DATA[a];S2={k:'stop'};
+  showSheet2('選要對調的日期',[h('div',{'class':'sh-top'},[h('h2',{},[A.md+' 要和哪天對調？']),xClose()]),
+    h('div',{'class':'sw-l'},DATA.map(function(x,i){if(i===a)return null;return h('button',{type:'button','class':'sw-r','aria-label':'和 '+x.md+' 對調',onclick:function(){trySwap(a,i);}},[
+      h('i',{style:'background:var(--block'+(x.city==='bkk'?'A':'B')+')'}),h('b',{},[x.md]),h('small',{},['週'+x.wd]),h('span',{},[x.title||'（還沒有標題）']),ico(P_SWAP,'currentColor',18)]);})),
+    h('p',{'class':'sw-p'},['點一下就對調。時間照舊，住宿不變；換天後請再看一下店家公休日。'])]);
+}
+function dkTwo(di){return h('div',{'class':'dk2'},[h('button',{type:'button','class':'dkb o','aria-label':'把 '+DATA[di].md+' 和另一天對調',onclick:function(){openSwap(di);}},['對調']),dkBtn('編輯',function(){openDayEdit(di);},'編輯這天的標題、住宿與行程')]);}
+
+/* 使用者 12/25 指定：12/28 船麵（週一公休）和 12/29 牛肉麵對調，只做一次 */
+async function runLunch(){
+  var id='2026-12-25-lunch',sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{
+    var m=await SYNC.db.doc('data/import-'+id).get();if(m.exists)return;
+    var at=function(iso){return DATA.findIndex(function(d){return d.iso===iso;});},a=at('2026-12-28'),b=at('2026-12-29'),find=function(di,w){var r=null;DATA[di].groups.forEach(function(g){if(!isPend(g))g.items.forEach(function(x,i){if(!r&&x.n.indexOf(w)>=0)r={g:g,i:i,x:x};});});return r;};
+    var p=find(a,'Ruathong'),q=find(b,'Wattana'),done=false;
+    if(p&&q){
+      await SYNC.db.doc('data/backup-'+id).set({at:Date.now(),days:[a,b].map(function(i){return {iso:DATA[i].iso,d:clone(dayDoc(DATA[i]))};})});
+      p=find(a,'Ruathong');q=find(b,'Wattana');
+      if(p&&q){
+        p.g.items[p.i]=q.x;q.g.items[q.i]=p.x;
+        if(p.g.items.length===1&&q.g.items.length===1)['name','kind'].forEach(function(k){var t=p.g[k];p.g[k]=q.g[k];q.g[k]=t;});
+        if(DATA[a].title.indexOf('船麵')===0)DATA[a].title='牛肉麵'+DATA[a].title.slice(2);
+        DATA[a].groups.forEach(function(g){g.items.forEach(function(x){if(x.n.indexOf('Kao Piak Sen')===0&&x.k)x.k=x.k.replace('和船麵二選一','和牛肉麵二選一');});});
+        sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));done=true;
+      }
+    }
+    await SYNC.db.doc('data/import-'+id).set({at:Date.now(),n:done?2:0});
+    if(done){render();toast('午餐已對調：12/28 牛肉麵、12/29 船麵');}
+  }catch(e){alert('午餐對調沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+}
+/* 使用者 12/25 指定：12/27 改成 HARUDOT → 嵩越路 → ICONSIAM，並清掉整趟重複的行程（先列清單給她勾） */
+var TIDY={id:'2026-12-27-tidy',iso:'2026-12-27',title:'HARUDOT｜嵩越路　ICONSIAM',
+ tip:'早上 HARUDOT 拍光影，中午到嵩越路吃飯逛小店，16:00 搭藍旗船去 ICONSIAM 看水舞。林老五 16:30 才開，中午改吃牛肉麵。',
+ groups:[
+ {name:'HARUDOT Thonburi',kind:'咖啡廳',items:[{n:'HARUDOT Thonburi',k:'早上光線最好、人最少；喝手沖或吃早午餐\n怎麼去：MRT 藍線 Phasi Charoen 站 2 號出口',s:'09:00',e:'11:00',st:'plan',q:'Harudot Thonburi by Nana Coffee Roasters'}],alts:[],notes:[]},
+ {name:'嵩越路 Song Wat Road',kind:'老街・午餐・小店',items:[{n:'嵩越路 Song Wat Road',k:'先吃午餐，再逛老宅選物店和咖啡廳；小店多在 17:00–19:00 打烊\n怎麼去：MRT 藍線到 Wat Mangkon 站（不用轉車），走 7–10 分鐘',s:'11:30',e:'15:30',st:'plan',q:'Song Wat Road Bangkok'}],alts:[
+   {n:'榮隆牛肉麵',d:'午餐；地圖上應該是 Rong Klan Nuea，10:00–20:00',q:'Rong Klan Nuea Song Wat Bangkok'},
+   {n:'林老五魚丸麵 Lim Lao Ngow',d:'16:30–21:00，中午沒開',q:'Lim Lao Ngow Fishball Noodle Song Sawat Bangkok'},
+   {n:'Local Boys Coffee',d:'咖啡，招牌 Dirty；08:30–19:00',q:'Local Boys Coffee Song Wat Bangkok'},
+   {n:'Song Wat Coffee Roasters',d:'咖啡；週日 09:00–18:00',q:'SCR Song Wat Coffee Roasters Bangkok'},
+   {n:'Lost in Songwat',d:'老屋咖啡廳；週日 10:00–18:00',q:'Lost in Songwat Bangkok'},
+   {n:'Copenn. 香氛',d:'選物；11:00–19:00',q:'Copenn Songwat Bangkok'},
+   {n:'SAAN',d:'泰式選物、伴手禮；10:00–19:00',q:'SAAN Songwat Bangkok'}],notes:[]},
+ {name:'ICONSIAM',kind:'購物・河景',items:[{n:'ICONSIAM',k:'吹冷氣逛街、高島屋、買伴手禮\n怎麼去：走到 Ratchawong 碼頭搭藍旗船，約 15–20 分鐘；回程 BTS 金線轉綠線',s:'16:00',e:null,st:'plan',q:'ICONSIAM Bangkok'}],alts:[
+   {n:'SookSiam 室內水上市場',d:'一樓小吃，可以當晚餐',q:'SookSiam ICONSIAM Bangkok'},
+   {n:'水舞燈光秀',d:'河濱公園，免費；19:00、20:00、21:00，現場再看一次時間',s:'19:00',q:'River Park ICONSIAM Bangkok'}],notes:[]}],
+ moved:/harudot|iconsiam|songwat|song wat|嵩越/i,
+ same:['Cloud 11','Bang Kachao','Dib Bangkok','暹羅古城','Le Du Kaan','Skoop','Papa Beach','MAX ','Tappia','Glass House Pattaya'],
+ maybe:[['Glass House Boho','看起來和 1/1 的 Glass House 是同一間'],['Check in，','和「入住 Ana Anan」重疊'],['Check out、','和早上的退房重疊'],['步行街晚餐散步','12/31 也去步行街跨年'],['BR67','不是你們的航班'],['KLOOK 機場接送','配合 BR67 的接送'],['BR68','不是你們的航班']]};
+function tidyFind(){
+  var all=[],del=[],may=[],D7=DATA.findIndex(function(d){return d.iso===TIDY.iso;}),add=function(L,o,why){if(!L.some(function(z){return z.x===o.x;})&&!del.some(function(z){return z.x===o.x;}))L.push({x:o.x,di:o.di,g:o.g,alt:o.alt,why:why});};
+  DATA.forEach(function(d,di){d.groups.forEach(function(g){g.items.forEach(function(x){all.push({x:x,di:di,g:g,alt:false});});g.alts.forEach(function(x){all.push({x:x,di:di,g:g,alt:true});});});});
+  var rank=function(o,w){return (o.alt?0:isBk(o.x)?40:isConf(o.x)?30:20)+(o.x.n.indexOf('→')<0?5:0)+(w==='Dib Bangkok'&&DATA[o.di].iso==='2026-12-28'?3:0);};
+  all.forEach(function(o){if(o.di!==D7&&TIDY.moved.test(o.x.n)&&!/→/.test(o.x.n))add(!o.alt&&isBk(o.x)?may:del,o,'改到 12/27');});
+  TIDY.same.forEach(function(w){
+    var h=all.filter(function(o){return o.x.n.toLowerCase().indexOf(w.toLowerCase())===0&&!del.some(function(z){return z.x===o.x;});});if(h.length<2)return;
+    h.sort(function(a,b){return rank(b,w)-rank(a,w)||a.di-b.di;});
+    h.slice(1).forEach(function(o){add(!o.alt&&(isBk(o.x)||isConf(o.x))?may:del,o,(h[0].di===o.di?'同一天的行程已經有':'留 '+DATA[h[0].di].md+' 那筆'));});
+  });
+  TIDY.maybe.forEach(function(m){all.forEach(function(o){if(o.x.n.indexOf(m[0])===0)add(may,o,m[1]);});});
+  return {D7:D7,del:del,may:may};
+}
+/* 真的動手：先移走勾選的，再換 12/27；原本 12/27 其他行程改放待定，不刪 */
+function tidyApply(kill,D7){
+  var has=function(x){return kill.indexOf(x)>=0;},short=null;
+  DATA.forEach(function(d,di){
+    var keep=[],loose=[];
+    d.groups.forEach(function(g){
+      g.items=g.items.filter(function(x){
+        if(!has(x))return true;
+        if(/^Dib Bangkok → .*Thonglor/.test(x.n)){x.n='Thonglor 逛街';x.q='Thonglor Bangkok';x.k='建議時間';x.s='13:30';x.e='16:30';return true;}
+        return false;});
+      g.alts=g.alts.filter(function(x){return !has(x);});
+      if(g.items.length)keep.push(g);else loose.push(g);
+    });
+    if(di!==D7&&!keep.length)keep=[{name:'自由安排',kind:'',items:[{n:'自由安排',k:'',s:'',e:null,st:'tbd',q:''}],alts:[],notes:[]}];
+    if(keep.length)loose.forEach(function(g){keep[0].alts=keep[0].alts.concat(g.alts);keep[0].notes=(keep[0].notes||[]).concat(g.notes||[]);});
+    d.groups=keep;
+  });
+  var d=DATA[D7],p=null,ex=[];
+  d.groups.forEach(function(g){if(isPend(g)&&!p)p=g;});if(!p)p={name:'待定行程',kind:'建議時間',items:[],alts:[],notes:[]};
+  d.groups.forEach(function(g){if(g===p)return;g.items.forEach(function(x){if(TIDY.moved.test(x.n)&&!isBk(x))return;if(!isBk(x))x.st='tbd';else{x.st='tbd';x.bk=true;}putByTime(p.items,x);});ex=ex.concat(g.alts.filter(function(a){return !TIDY.moved.test(a.n);}));});
+  p.alts=p.alts.concat(ex);
+  d.title=TIDY.title;d.tip=TIDY.tip;d.groups=clone(TIDY.groups).concat(p.items.length?[p]:[]);
+  if(!p.items.length&&p.alts.length)d.groups[1].alts=d.groups[1].alts.concat(p.alts);
+  DATA.forEach(function(x){if(x.iso!=='2026-12-29')return;
+    if(x.title.indexOf('ICONSIAM｜')===0&&!x.groups.some(function(g){return g.items.some(function(i){return /iconsiam/i.test(i.n);});}))x.title=(x.groups.some(function(g){return g.items.some(function(i){return /Ruathong/.test(i.n);});})?'船麵｜':'')+x.title.slice(9);
+    x.tip=String(x.tip||'').replace('HARUDOT 的分店位置出發前確認。','');});
+}
+async function runTidy(){
+  var id=TIDY.id,sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{var m=await SYNC.db.doc('data/import-'+id).get();if(m.exists)return;}catch(e){return;}
+  if(!sh2.hidden)return;
+  var R=tidyFind(),pick=new Map(),row=function(o,on){
+    pick.set(o.x,on);
+    var b=h('button',{type:'button','class':'td-r'+(on?' on':''),role:'checkbox','aria-checked':String(on),onclick:function(){var v=!pick.get(o.x);pick.set(o.x,v);b.classList.toggle('on',v);b.setAttribute('aria-checked',String(v));cnt();}},[h('i',{},[CKI()]),h('b',{},[DATA[o.di].md]),h('span',{},[o.x.n+(o.alt?'（提醒）':isBk(o.x)?'（有訂位）':''),h('small',{},[/^Dib Bangkok → .*Thonglor/.test(o.x.n)?'縮成「Thonglor 逛街」，Dib '+o.why:o.why])])]);return b;},
+    ok=h('button',{type:'button','class':'btn-s'},['確定整理']),cnt=function(){var n=0;pick.forEach(function(v){if(v)n++;});ok.textContent='確定整理'+(n?'，刪除 '+n+' 項':'');};
+  var a=R.del.map(function(o){return row(o,true);}),c=R.may.map(function(o){return row(o,false);}),sig=J(DATA.map(function(d){return d.groups;}));cnt();
+  ok.addEventListener('click',async function(){
+    if(J(DATA.map(function(d){return d.groups;}))!==sig){closeSheet2();window.alert('行程剛剛有更新，我重新列一次。');return runTidy();}
+    ok.disabled=true;
+    try{
+      var old=DATA.map(function(d){return clone(dayDoc(d));}),kill=[];pick.forEach(function(v,x){if(v)kill.push(x);});
+      await SYNC.db.doc('data/backup-'+id).set({at:Date.now(),days:DATA.map(function(d,i){return {iso:d.iso,d:old[i]};})});
+      if(J(DATA.map(function(d){return d.groups;}))!==sig){closeSheet2();window.alert('行程剛剛有更新，我重新列一次。');return runTidy();}
+      tidyApply(kill,R.D7);sync();
+      await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+      await SYNC.db.doc('data/import-'+id).set({at:Date.now(),n:kill.length});
+      closeSheet2();st.day=R.D7;st.tab='day';st.open={};st.pop=null;render();
+      var now=J(DATA.map(dayDoc));
+      toast('已整理好','復原',function(){if(J(DATA.map(dayDoc))!==now)return window.alert('整理之後行程又有更新，沒辦法直接復原。');DATA.forEach(function(d,i){d.title=old[i].title;d.tip=old[i].tip;d.hotel=old[i].hotel;d.groups=clone(old[i].groups);});st.open={};saveDays();render();toast('已復原');});
+    }catch(e){ok.disabled=false;alert('整理沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+  });
+  S2={k:'stop'};
+  showSheet2('整理行程',[h('div',{'class':'sh-top'},[h('h2',{},['整理行程']),xClose()]),
+    h('h3',{'class':'td-h'},['12/27 改成']),h('ul',{'class':'sw-u'},TIDY.groups.map(function(g){var x=g.items[0];return h('li',{},[x.s+(x.e?'–'+x.e:'')+'　'+x.n]);})),
+    h('p',{'class':'sw-p'},['原本 12/27 的其他行程（例如咖啡節）會移到待定，不會刪。']),
+    a.length?h('h3',{'class':'td-h'},['重複的，會刪除']):null,a.length?h('div',{'class':'sw-l'},a):null,
+    c.length?h('h3',{'class':'td-h'},['可能重疊，要刪再打勾']):null,c.length?h('div',{'class':'sw-l'},c):null,
+    h('div',{'class':'sw-b td-b'},[ok,h('button',{type:'button','class':'sw-2',onclick:closeSheet2},['先不要'])])]);
+}
 function startShared(){
   if(MODE!=='publish'||!window.claude||!window.claude.use)return;
   SYNC.pending=true;
@@ -1760,7 +1964,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runAdd1228);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runAdd1228).then(runLunch).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2458,7 +2662,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.5.2';
+var PAGE_VER='v5.6';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
