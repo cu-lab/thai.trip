@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798203216">
+<meta name="app-build" content="1798204889">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -1527,7 +1527,7 @@ function toTop(){var e=document.getElementById('scroll');if(e&&e.scrollTop)e.scr
 /* ---------- 共用片段 ---------- */
 function badge(s){return s==='plan'?null:h('span',{'class':'badge'+(s==='booked'?'':' o')},[STATUS[s]]);}
 function pinBtn(item,radius){return h('a',{'class':'pin',href:mapHref(item),target:'_blank',rel:'noopener','aria-label':'在 Google 地圖開啟 '+item.n,style:radius?'border-radius:'+radius:null},[ico(P_PIN,accentInk())]);}
-function nowGroup(di,g){if(g.name==='待定行程'||!g.items[0]||!g.items[0].s)return false;var t=new Date(),ds=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(DATA[di].iso!==ds)return false;var m=t.getHours()*60+t.getMinutes();function mm(s){var p=s.split(':');return +p[0]*60+ +p[1];}var a=mm(g.items[0].s),l=g.items[g.items.length-1],b=l.e?mm(l.e):a+60;if(b<=a)b=24*60;return m>=a&&m<b;}
+function nowGroup(di,g){if(isPend(g)||!g.items[0]||!g.items[0].s)return false;var t=new Date(),ds=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(DATA[di].iso!==ds)return false;var m=t.getHours()*60+t.getMinutes();function mm(s){var p=s.split(':');return +p[0]*60+ +p[1];}var a=mm(g.items[0].s),l=g.items[g.items.length-1],b=l.e?mm(l.e):a+60;if(b<=a)b=24*60;return m>=a&&m<b;}
 function nowChip(di,g){return nowGroup(di,g)?h('span',{'class':'now'},['現在']):null;}
 /* ---------- 今日提醒 ---------- */
 function pinA(q,label){return h('a',{'class':'pin',href:maplink(q),target:'_blank',rel:'noopener','aria-label':label},[ico(P_PIN,accentInk())]);}
@@ -1930,6 +1930,48 @@ async function runRoutes28(){
       toast('12/28 有兩條路線可以切換','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('12/28 已經又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});}
   }catch(e){alert('路線沒有加入完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
+/* 使用者 12/25 選路線一：路線二裡沒重複的地點，放進當天最下面的「備案」（＝待定行程，使用者自己改的名字）當細項；路線二本身不動 */
+var P28={id:'2026-12-28-pick1',
+ keys:[/kao piak/i,/dib bangkok/i,/a keen house/i,/watthu/i,/straight up/i,/why so delicious|ysd/i,/featherstone/i,/cone number/i,/kaizen/i,/tealily/i,/wattana/i,/eich/i,/phed mark/i,/f\.i\.x/i,/let.?s relax/i],
+ d:[[/cone number/i,'09:30','11:00','庭院咖啡，可以買手工陶杯；點玫瑰柚子美式。午餐前先去最順；週一 09:00–18:00'],
+    [/kaizen/i,'09:30','11:00','豐盛早午餐；點泰奶濃縮奶蓋、椰子咖啡奶蓋。和 Cone Number 9 二選一；週一 07:30–16:30'],
+    [/eich/i,'10:00','11:00','可頌、烘焙甜點；08:00–22:00'],
+    [/wattana/i,'11:30','12:30','午餐可以換這家；在 Cone Number 9 旁邊，10:00–19:00'],
+    [/tealily/i,'12:30','13:15','抹茶甜點，午餐後順遊；週一 11:00–17:30，沒有香蕉太妃派'],
+    [/straight up/i,'17:30',null,'要另外買票，時間以官網為準；路線一 15:45 就離開 Dib，想看要傍晚再回來，按摩也要往後移']]};
+function p28Key(n){for(var i=0;i<P28.keys.length;i++)if(P28.keys[i].test(n))return 'k'+i;return String(n).toLowerCase().replace(/[\s\-–—·・:：()（）｜|]/g,'');}
+function p28Apply(d){
+  if(d.ri!==0){var on=[],pend=[],a=d.routes[d.ri],b=d.routes[0];d.groups.forEach(function(g){(isPend(g)?pend:on).push(g);});
+    d.routes[d.ri]={name:a.name,sub:a.sub||'',title:d.title,tip:d.tip,groups:on};d.title=b.title||'';d.tip=b.tip||'';d.groups=clone(b.groups||[]).concat(pend);d.routes[0]={name:b.name,sub:b.sub||''};d.ri=0;}
+  /* 改名後曾被當成一般標題存進某條路線的，也收回來合成一個 */
+  var pk=null,n=0,seen={},take=function(arr){return (arr||[]).filter(function(g){if(!isPend(g))return true;
+    if(!pk){pk=g;return false;}
+    g.items.forEach(function(x){if(!pk.items.some(function(y){return y.n===x.n;}))putByTime(pk.items,x);});
+    g.alts.forEach(function(x){if(!pk.alts.some(function(y){return y.n===x.n;}))pk.alts.push(x);});return false;});};
+  d.groups=take(d.groups);d.routes[1].groups=take(d.routes[1].groups);
+  if(!pk)pk={name:'備案',kind:'建議時間',items:[],alts:[],notes:[]};d.groups.push(pk);
+  DATA.forEach(function(x){x.groups.forEach(function(g){g.items.forEach(function(i){seen[p28Key(i.n)]=1;});if(x===d)g.alts.forEach(function(i){seen[p28Key(i.n)]=1;});});});
+  d.routes[1].groups.forEach(function(g){g.items.concat(g.alts).forEach(function(x){var k=p28Key(x.n);if(seen[k])return;seen[k]=1;
+    var o=P28.d.find(function(z){return z[0].test(x.n);}),v={n:x.n,k:o?o[3]:(x.k||x.d||''),s:o?o[1]:(x.s||''),e:o?o[2]:(x.e||null),st:'tbd',q:x.q||''};if(x.u)v.u=x.u;
+    putByTime(pk.items,v);n++;});});
+  return n;
+}
+async function runPick28(){
+  var A=P28,sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{
+    var m=await SYNC.db.doc('data/import-'+A.id).get();if(m.exists)return;
+    var find=function(){return DATA.findIndex(function(d){return hasRt(d)&&d.routes.length===2&&d.routes[0].name==='路線一';});},di=find();if(di<0)return;
+    await SYNC.db.doc('data/backup-'+A.id).set({at:Date.now(),days:[{iso:DATA[di].iso,d:clone(dayDoc(DATA[di]))}]});
+    di=find();if(di<0)return;
+    var d=DATA[di],old=clone(dayDoc(d)),n=p28Apply(d);
+    sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+    await SYNC.db.doc('data/import-'+A.id).set({at:Date.now(),n:n});
+    st.day=di;st.tab='day';st.open={};st.pop=null;DATA[di].groups.forEach(function(g,k){if(isPend(g))st.open[di+'-'+k]=true;});render();
+    var now=J(dayDoc(DATA[di]));
+    toast('已選路線一，備案加了 '+n+' 項','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert(DATA[di].md+' 已經又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});
+  }catch(e){alert('備案沒有加入完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+}
 /* 使用者 12/25 指定：12/27 改成 HARUDOT → 嵩越路 → ICONSIAM，並清掉整趟重複的行程（先列清單給她勾） */
 var TIDY={id:'2026-12-27-tidy',iso:'2026-12-27',title:'HARUDOT｜嵩越路　ICONSIAM',
  tip:'早上 HARUDOT 拍光影，中午到嵩越路吃飯逛小店，16:00 搭藍旗船去 ICONSIAM 看水舞。林老五 16:30 才開，中午改吃牛肉麵。',
@@ -2034,7 +2076,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2286,7 +2328,7 @@ function renderPeople(){
 /* v3.7：點行程看細節、備案欄可新增行程、長按調整順序 */
 /* 狀態：是否已確認、是否有訂位，兩件事分開記（st 沿用舊值，舊資料不用轉換） */
 function isConf(x){return x.st==='booked'||x.st==='plan';}
-function isPend(g){return !!g&&(g.name==='待定行程'||/^試算表/.test(g.kind||''));}
+function isPend(g){return !!g&&(/^\s*(待定|待訂|代訂|備案|备案)/.test(g.name||'')||/^(試算表|建議時間)/.test(g.kind||''));}
 function isBk(x){return x.st==='booked'||!!x.bk;}
 function okMark(){return h('span',{'class':'okm',role:'img','aria-label':'已確認'},[svg('<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="currentColor" stroke="none"/><path d="M5.8 9.3l2.2 2.2 4.2-4.6" stroke="var(--btnInk)" stroke-width="1.6"/></svg>')]);}
 function marks(x){return h('span',{'class':'mks'},[isConf(x)?okMark():null,isConf(x)?null:h('span',{'class':'badge o'},['待定']),isBk(x)?h('span',{'class':'badge'},['有訂位']):null]);}
@@ -2756,7 +2798,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.7';
+var PAGE_VER='v5.7.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
