@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798209161">
+<meta name="app-build" content="1798216451">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -2031,33 +2031,52 @@ function tidyApply(kill,D7,plan){
   if(!plan)return;
   var d=DATA[D7],p=null,ex=[],fix=[];
   DATA.forEach(function(x,i){if(i!==D7)x.groups.forEach(function(g){if(!isPend(g))g.items.forEach(function(y){fix.push(p28Key(y.n));});});});
-  var dup=function(x,alt){return (TIDY.moved.test(x.n)||fix.indexOf(p28Key(x.n))>=0)&&!/→/.test(x.n)&&(alt||!isBk(x));};
+  var dup=function(x,alt){return (plan.moved.test(x.n)||fix.indexOf(p28Key(x.n))>=0)&&!/→/.test(x.n)&&(alt||!isBk(x));};
   d.groups.forEach(function(g){if(isPend(g)&&!p)p=g;});if(!p)p={name:'待定行程',kind:'建議時間',items:[],alts:[],notes:[]};
   p.items=p.items.filter(function(x){return !dup(x);});
   d.groups.forEach(function(g){if(g===p)return;g.items.forEach(function(x){if(dup(x))return;if(isBk(x))x.bk=true;x.st='tbd';putByTime(p.items,x);});ex=ex.concat(g.alts);});
   p.alts=p.alts.concat(ex).filter(function(a){return !dup(a,true)&&!TIDY.same.some(function(w){return a.n.indexOf(w)===0&&p.items.some(function(x){return x.n.indexOf(w)===0;});});});
-  d.title=TIDY.title;d.tip=TIDY.tip;d.groups=clone(TIDY.groups).concat(p.items.length?[p]:[]);
+  d.title=plan.title;d.tip=plan.tip;d.groups=clone(plan.groups).concat(p.items.length?[p]:[]);
   if(!p.items.length&&p.alts.length)d.groups[1].alts=d.groups[1].alts.concat(p.alts);
-  DATA.forEach(function(x){if(x.iso!=='2026-12-29')return;
+  if(plan===TIDY)DATA.forEach(function(x){if(x.iso!=='2026-12-29')return;
     if(x.title.indexOf('ICONSIAM｜')===0&&!x.groups.some(function(g){return g.items.some(function(i){return /iconsiam/i.test(i.n);});}))x.title=(x.groups.some(function(g){return g.items.some(function(i){return /Ruathong/.test(i.n);});})?'船麵｜':'')+x.title.slice(9);
     x.tip=String(x.tip||'').replace('HARUDOT 的分店位置出發前確認。','');});
 }
-async function runDay27(){
-  var id=TIDY.id27,sec=document.getElementById('fbAdminSec');
+/* 使用者 12/26 00:26 貼文指定：12/29 直接換成這版，建議放虛線欄位；備案裡重複的收掉 */
+var DAY29={id:'2026-12-29-v2',iso:'2026-12-29',soft:true,title:'卡丁車｜班嘉琦蒂公園　沙吞按摩晚餐',
+ tip:'Findfoundfounded 在 Google 地圖標 12/29 特別休息，先問過再去；沒開就改吃 Le Du Kaan 商業午餐。AURASOL 至少提前 4 小時預約，晚餐也要先訂位。',
+ groups:[
+ {name:'Findfoundfounded',kind:'早午餐・復古選物',items:[{n:'Findfoundfounded',k:'⚠ Google 地圖標 12/29 特別休息，先問過再去（+66 65 541 4650）\n日式茶泡飯、泰日咖哩飯、香蕉麵包系列飲品；平常週二 11:00–19:00\n怎麼去：在 Banthat Thong 路北段，離 Sam Yan 站還有一段，直接叫 Grab 較省事',s:'11:00',e:'12:30',st:'tbd',q:'findfoundfounded 1174 Banthat Thong Rd Bangkok'}],alts:[
+   {n:'Le Du Kaan 商業午餐',d:'56 樓景觀；11:30–14:30，兩道 ฿890++、三道 ฿1,190++，比晚餐省很多。服裝 Smart Casual，不要背心、拖鞋、破短褲',q:'Le Du Kaan Bangkok'}],notes:[]},
+ {name:'Topkart Bangkok',kind:'卡丁車・選配',items:[{n:'Topkart Bangkok',k:'戶外賽道，下午會熱；10:00–22:00，成人 ฿700／8 分鐘\n怎麼去：從 Findfoundfounded 叫 Grab 約 10–15 分鐘',s:'13:00',e:'15:00',st:'tbd',q:'Topkart Bangkok'}],alts:[
+   {n:'Siam 商圈',d:'不想開卡丁車或太熱，就改來這裡吹冷氣逛街',q:'Siam Paragon Bangkok'}],notes:[]},
+ {name:'班嘉琦蒂公園',kind:'森林公園・夕陽',items:[{n:'班嘉琦蒂公園 Benjakitti Park',k:'16:00 後走天空步道，拍湖景和天際線；走累了先回飯店換衣服\n怎麼去：在飯店附近，叫車約 5 分鐘',s:'15:30',e:'17:00',st:'plan',q:'Benjakitti Forest Park Bangkok'}],alts:[],notes:[]},
+ {name:'AURASOL 按摩',kind:'沙吞 SPA',items:[{n:'AURASOL - Signature Thai Massage',k:'泰式或精油 90–120 分鐘；至少提前 4 小時預約；10:00–24:00\n怎麼去：MRT 藍線到 Silom，轉 BTS 一站到 Chong Nonsi，2 號出口走 1 分鐘；Sathorn Nakorn Tower 11 樓',s:'17:30',e:'19:30',st:'plan',q:'AURASOL Signature Thai Massage Bangkok'}],alts:[],notes:[]},
+ {name:'沙吞晚餐',kind:'晚餐・二選一',items:[
+   {n:'iODE 法式海鮮餐酒館',k:'選法 A：生蠔拼盤、熟成生魚、和牛塔塔；要訂位，週二 17:00–23:00\n怎麼去：從按摩店叫車 5–8 分鐘',s:'20:00',e:'22:00',st:'tbd',q:'iODE Si Bamphen Bangkok'},
+   {n:'Le Du Kaan 高空景觀餐廳',k:'選法 B：Chef Ton 現代泰菜＋夜景，Empire Tower 56 樓；要訂位，17:00 起\n怎麼去：在按摩店對面，走路就到',s:'20:00',e:'22:00',st:'tbd',q:'Le Du Kaan Bangkok'}],alts:[
+   {n:'Baan Somtum Sathorn',d:'平價：東北泰菜，人均約 ฿350–500；炸雞翅、鹹蛋青木瓜沙拉、烤豬頸肉。11:00–22:00',q:'Baan Somtum Sathorn Bangkok'},
+   {n:'SOOD Sathorn',d:'平價：海鮮熱炒，人均約 ฿400–600；蟹肉煎餅、烤花枝、軟殼蟹炒飯。21:00 關，19:45 前要到，按完摩就要直接過去',q:'SOOD Sathorn Bangkok'},
+   {n:'Krua Tha Ruea',d:'平價：泰式家常菜，人均約 ฿250–400；11:00–23:00。有評論說刷卡有低消和手續費，帶現金',q:'Khrua Tha Ruea Naradhiwas Bangkok'}],notes:[]}],
+ moved:/find\s*found|topkart|benjakitti|班嘉[奇琦綺]蒂|aurasol|^iode(\s|$)|le du kaan|baan somtum|sood sathorn|kh?rua tha ruea/i};
+async function runDay27(){return runDayPlan(TIDY,TIDY.id27,'12/27');}
+async function runDay29(){return runDayPlan(DAY29,DAY29.id,'12/29');}
+async function runDayPlan(P,id,md){
+  var sec=document.getElementById('fbAdminSec');
   if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
   try{
     if((await SYNC.db.doc('data/import-'+id).get()).exists)return;
     await SYNC.db.doc('data/backup-'+id).set({at:Date.now(),days:DATA.map(function(d){return {iso:d.iso,d:clone(dayDoc(d))};})});
-    var old=DATA.map(function(d){return clone(dayDoc(d));}),D7=DATA.findIndex(function(d){return d.iso===TIDY.iso;}),kill=[];
-    DATA.forEach(function(d,di){if(di===D7)return;d.groups.forEach(function(g){
-      g.items.forEach(function(x){if(TIDY.moved.test(x.n)&&!/→/.test(x.n)&&!isBk(x))kill.push(x);});
-      g.alts.forEach(function(x){if(TIDY.moved.test(x.n)&&!/→/.test(x.n))kill.push(x);});});});
-    tidyApply(kill,D7,true);sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+    var old=DATA.map(function(d){return clone(dayDoc(d));}),D7=DATA.findIndex(function(d){return d.iso===P.iso;}),kill=[];
+    DATA.forEach(function(d,di){if(di===D7){if(P.soft)d.groups.forEach(function(g){g.items.forEach(function(x){if(/^Dib Bangkok → .*Thonglor/.test(x.n)&&!isBk(x))kill.push(x);});});return;}d.groups.forEach(function(g){
+      g.items.forEach(function(x){if(P.soft&&!isPend(g)&&isConf(x))return;if(P.moved.test(x.n)&&!/→/.test(x.n)&&!isBk(x))kill.push(x);});
+      g.alts.forEach(function(x){if(P.moved.test(x.n)&&!/→/.test(x.n))kill.push(x);});});});
+    tidyApply(kill,D7,P);sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
     await SYNC.db.doc('data/import-'+id).set({at:Date.now(),n:kill.length});
     TIDY.ran=true;st.day=D7;st.tab='day';st.open={};st.pop=null;render();
     var now=J(DATA.map(dayDoc));
-    toast('12/27 已換成新版','復原',function(){if(J(DATA.map(dayDoc))!==now)return window.alert('行程又有更新，沒辦法直接復原。');DATA.forEach(function(d,i){dayPut(d,old[i]);});st.open={};saveDays();render();toast('已復原');});
-  }catch(e){alert('12/27 沒有換成功，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+    toast(md+' 已換成新版','復原',function(){if(J(DATA.map(dayDoc))!==now)return window.alert('行程又有更新，沒辦法直接復原。');DATA.forEach(function(d,i){dayPut(d,old[i]);});st.open={};saveDays();render();toast('已復原');});
+  }catch(e){alert(md+' 沒有換成功，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
 async function runTidy(){
   var id=TIDY.id,sec=document.getElementById('fbAdminSec');
@@ -2102,7 +2121,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runDay29).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2824,7 +2843,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.8';
+var PAGE_VER='v5.8.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
