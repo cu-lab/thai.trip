@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798180624">
+<meta name="app-build" content="1798199045">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -746,6 +746,7 @@ button{-webkit-tap-highlight-color:transparent}
 .tt>.pck{margin-top:8px;max-width:180px}
 .cbn{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:-.03em;color:var(--sub)}
 .cbn.on{background:var(--btn)}
+.kpcur.dsel::after{display:none}.kpcur.dsel select{z-index:1}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -2421,7 +2422,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.5';
+var PAGE_VER='v5.5.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
