@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798174496">
+<meta name="app-build" content="1798178049">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -735,6 +735,17 @@ button{-webkit-tap-highlight-color:transparent}
 .xd .into .g-body [data-drag],.xd .into .tr-body [data-drag]{transition:none}
 .kpcur.dsel{min-width:76px}.kpcur.dsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:pointer}
 .kpcur.dsel:focus-within{border-color:var(--ink)}
+/* 每個人分開確認 */
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.two{height:40px;flex:1 1 0;min-width:0;max-width:160px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--key);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;position:relative}
+.two::after{content:'';position:absolute;inset:-2px 0}
+.two span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.two i{width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}
+.two.on{border-color:var(--btn)}.two.on i{background:var(--btn);border-color:var(--btn)}
+.two[disabled]{opacity:.6;cursor:default}
+.tt>.two{margin-top:8px;max-width:180px}
+.cbn{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:-.03em;color:var(--sub)}
+.cbn.on{background:var(--btn)}
 </style>
 </head>
 <body>
@@ -976,17 +987,18 @@ function tipPanel(){
 
 /* ---------- 確認事項（數據型） ---------- */
 function chkPanel(){
-  var imp=st.chk==='imp',arr=imp?more.imp:per,cn=function(a){return a.filter(function(x){return x.c;}).length;},c=chkCount(),ro=imp&&!canEdit(),nx=arr.filter(function(x){return !x.c&&x.t;})[0];
+  var imp=st.chk==='imp',arr=imp?more.imp:per,cn=function(a){return a.filter(chkDone).length;},c=chkCount(),ro=imp&&!canEdit(),me=meId(),nx=arr.filter(function(x){return x.t&&(isTwo(x)?!ckOf(x,me||more.people[0].id):!x.c);})[0]||arr.filter(function(x){return x.t&&!chkDone(x);})[0],
+    miss=nx&&isTwo(nx)?more.people.filter(function(p){return !ckOf(nx,p.id);}):[],who=miss.filter(function(p){return p.id===me;})[0]||miss[0];
   var save=function(){imp?saveMore():savePer();render();};
   var cx=h('div',{'class':'cardx lst'});editable(arr,imp?'imp':'per','',cx,imp);
   if(!arr.length)cx.appendChild(h('div',{'class':'empty'},['還沒有項目']));
   return h('div',{'class':'pg data'},[
     pgTop('確認事項'),
     pgNum({d:'已完成',n:String(c.done),sm:'/ '+c.total+' 項',c:daysLeft(),cd:1,s:'泰國 10 天 9 夜　12/26 – 1/4'}),
-    blk2([{id:'imp',n:'重要確認',v:cn(more.imp)+' / '+more.imp.length,q:'已完成 '+pct(cn(more.imp),more.imp.length)+'%',w:more.imp.length,on:imp},{id:'per',n:'個人物品',v:cn(per)+' / '+per.length,q:'已完成 '+pct(cn(per),per.length)+'%',w:per.length,on:!imp}],function(v){st.chk=v;st.edit=null;render();}),
-    dkCard(nx?'下一個還沒完成':(imp?'重要確認':'個人物品'),nx?nx.t:(arr.length?'全部完成':'還沒有項目'),nx?(nx.n||''):'',nx&&!ro?dkBtn('完成',function(){nx.c=true;save();},'完成 '+nx.t):null),
+    blk2([{id:'imp',n:'重要確認',v:cn(more.imp)+' / '+more.imp.length,q:'已完成 '+pct(cn(more.imp),more.imp.length)+'%',w:more.imp.length,on:imp},{id:'per',n:mineName(),v:cn(per)+' / '+per.length,q:'已完成 '+pct(cn(per),per.length)+'%',w:per.length,on:!imp}],function(v){st.chk=v;st.edit=null;render();}),
+    dkCard(nx?'下一個還沒完成':(imp?'重要確認':mineName()),nx?nx.t:(arr.length?'全部完成':'還沒有項目'),nx?(who?'還差：'+miss.map(function(p){return pLabel(p.id);}).join('、'):nx.n||''):'',nx&&!ro?dkBtn('完成',function(){if(who)ckSet(nx,who.id,true);else nx.c=true;save();},'完成 '+nx.t+(who?'（'+pLabel(who.id)+'）':'')):null),
     ro?null:pills3([[imp?'新增項目':'新增物品',function(){arr.push(imp?{id:uid('i'),t:'',n:null,a:null,c:false}:{t:'',c:false});st.edit=(imp?'imp':'per')+'-'+(arr.length-1);render();}]]),
-    secT(imp?'出發前必須處理':'個人要帶的物品','已完成 '+cn(arr)+' / '+arr.length),cx]);
+    secT(imp?'出發前必須處理':mineName(),'已完成 '+cn(arr)+' / '+arr.length),cx]);
 }
 
 /* ---------- 匯率／記帳（數據型） ---------- */
@@ -1126,6 +1138,7 @@ var per=null;try{per=JSON.parse(localStorage.getItem('personalItemsTH')||'null')
 if(!Array.isArray(per))per=PER_DEFAULT.map(function(t){return {t:t,c:false};});
 function savePer(){try{localStorage.setItem('personalItemsTH',JSON.stringify(per));}catch(e){}persist();}
 window.__getPersonal=function(){return per;};
+window.__resetPersonal=function(){per=PER_DEFAULT.map(function(t){return {t:t,c:false};});softRender();};
 window.__setPersonal=function(v){if(Array.isArray(v)){per=v;softRender();}};
 
 /* ===== 共用資料：行程、重要確認、記帳、同行的人、付款方式、匯率 =====
@@ -1337,11 +1350,23 @@ function bindPress(b,onTap,onLong){
 }
 
 /* ---------- 確認事項 ---------- */
+/* 目前登入的是哪一位：管理者＝第一位；只有兩人時另一個帳號＝第二位；認不出來回傳 null */
+function meId(){var p=more.people,a=document.getElementById('fbAdminSec');if(SYNC.mode!=='db'||(a&&!a.hidden))return p[0].id;return p.length===2?p[1].id:null;}
+function pLabel(id){var n=pName(id),me=meId();if(id===me)return n==='我'||/^旅伴/.test(n)?'我':n;return n==='我'&&me?'旅伴':n;}
+function mineName(){var m=meId();return (m?pLabel(m):'我')+'的物品';}
+/* 需要每個人都確認的項目：x.two；勾選存在 x.cs，x.c＝全部人都完成 */
+var TWO_DEF={i0:1,i1:1,i2:1,n1:1};
+function isTwo(x){return !!x.id&&more.people.length>1&&(x.two==null?!!TWO_DEF[x.id]:!!x.two);}
+function ckOf(x,p){return x.cs?!!x.cs[p]:!!x.c&&p===more.people[0].id;} /* 以前只有一個勾：先算在第一位 */
+function chkDone(x){return isTwo(x)?more.people.every(function(p){return ckOf(x,p.id);}):!!x.c;}
+function ckSet(x,p,v){var o={};more.people.forEach(function(q){o[q.id]=q.id===p?v:ckOf(x,q.id);});x.cs=o;x.c=chkDone(x);}
+function setTwo(x,v){if(v){x.two=true;var o={};more.people.forEach(function(q){o[q.id]=x.cs?!!x.cs[q.id]:!!x.c&&q.id===more.people[0].id;});x.cs=o;x.c=chkDone(x);}else{x.c=chkDone(x);x.two=false;delete x.cs;}}
 function chkCount(){
   var done=0,total=more.imp.length+per.length;
-  more.imp.forEach(function(x){if(x.c)done++;});per.forEach(function(x){if(x.c)done++;});
+  more.imp.forEach(function(x){if(chkDone(x))done++;});per.forEach(function(x){if(x.c)done++;});
   return {done:done,total:total};
 }
+function CKI(){return ico('<path d="M5 12.5l4.5 4.5L19 7"/>','var(--hdr-fg)',14);}
 function ckRow(o){
   var cb=h('button',{type:'button','class':'cb'+(o.c?' on':''),role:'checkbox','aria-checked':String(!!o.c),'aria-label':o.t||'項目',disabled:o.ro?'disabled':null,onclick:o.ro?null:o.toggle},o.c?[ico('<path d="M5 12.5l4.5 4.5L19 7"/>','var(--hdr-fg)',14)]:[]);
   var tt=h('div',{'class':'tt'});
@@ -1350,11 +1375,19 @@ function ckRow(o){
     var done=function(){if(fin)return;fin=true;o.save(inp.value.trim());};
     inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done();}});
     inp.addEventListener('blur',done);
-    tt.appendChild(inp);setTimeout(function(){inp.focus();inp.select();},0);
+    tt.appendChild(inp);
+    if(o.x&&more.people.length>1){var on2=isTwo(o.x),tb=h('button',{type:'button','class':'two'+(on2?' on':''),role:'checkbox','aria-checked':String(on2),onclick:function(){fin=true;o.two(inp.value.trim());}},[h('i',{},on2?[CKI()]:[]),'每個人分開確認']);tb.addEventListener('pointerdown',function(e){e.preventDefault();});tb.addEventListener('mousedown',function(e){e.preventDefault();});tt.appendChild(tb);}
+    setTimeout(function(){inp.focus();inp.select();},0);
   }else{
     tt.appendChild(h('div',{'class':'t1'},[o.t]));
     if(o.n){var t2=h('div',{'class':'t2'},[o.n]);if(o.a){t2.appendChild(document.createTextNode('　'));t2.appendChild(h('a',{href:o.a[1],target:'_blank',rel:'noopener'},[o.a[0]]));}tt.appendChild(t2);}
     tt.addEventListener('click',function(e){if(e.target.tagName==='A'||o.ro)return;if(o.start)o.start();else o.toggle();});
+  }
+  var tw=o.x&&isTwo(o.x);
+  if(tw){
+    var ps=more.people,k=ps.filter(function(p){return ckOf(o.x,p.id);}).length;
+    cb=h('span',{'class':'cbn'+(k===ps.length?' on':''),'aria-label':'已確認 '+k+' / '+ps.length+' 人'},[k===ps.length?CKI():k+'/'+ps.length]);
+    if(!o.editing)tt.appendChild(h('div',{'class':'who'},ps.map(function(p){var c=ckOf(o.x,p.id);return h('button',{type:'button','class':'two'+(c?' on':''),role:'checkbox','aria-checked':String(c),'aria-label':o.t+'：'+pLabel(p.id),disabled:o.ro?'disabled':null,onclick:function(e){e.stopPropagation();o.put(p.id);}},[h('i',{},c?[CKI()]:[]),h('span',{},[pLabel(p.id)])]);})));
   }
   var kids=[cb,tt];
   if(o.del&&!o.ro)kids.push(h('button',{type:'button','class':'dl','aria-label':'刪除 '+o.t,onclick:o.del},[ico(P_X,'var(--mu)',16)]));
@@ -1364,7 +1397,7 @@ function editable(arr,key,label,box,shared){
   var ro=shared&&!canEdit();
   arr.forEach(function(it,i){
     var ek=key+'-'+i;
-    box.appendChild(ckRow({t:it.t,n:it.n,a:(it.a&&/^https:\/\//.test(it.a[1]))?it.a:null,c:it.c,editing:!ro&&st.edit===ek,ro:ro,
+    box.appendChild(ckRow({x:shared?it:null,put:function(p){ckSet(it,p,!ckOf(it,p));saveMore();render();},two:function(v){if(v)it.t=v;setTwo(it,!isTwo(it));saveMore();render();},t:it.t,n:it.n,a:(it.a&&/^https:\/\//.test(it.a[1]))?it.a:null,c:it.c,editing:!ro&&st.edit===ek,ro:ro,
       toggle:function(){it.c=!it.c;key==='per'?savePer():saveMore();render();},
       start:function(){st.edit=ek;render();},
       save:function(v){st.edit=null;if(v)it.t=v;else if(!it.t)arr.splice(i,1);key==='per'?savePer():saveMore();render();},
@@ -1953,7 +1986,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.3';
+var PAGE_VER='v5.4';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
@@ -2012,7 +2045,9 @@ var PAGE_VER='v5.3';
     try{
       var u=await window.claude.use('user'), d=await window.claude.use('db');
       if(!u||!d) return;
-      var id=await u.id();
+      var id=await u.id(),old=null;
+      try{old=localStorage.getItem('personalUidTH');localStorage.setItem('personalUidTH',id);}catch(e){}
+      if(old&&old!==id&&window.__resetPersonal)window.__resetPersonal();
       ref=d.collection('data/users/'+id).doc('tripPrefs');
       var snap=await Promise.race([ref.get(), new Promise(function(res){ setTimeout(function(){res(null);},10000); })]);
       if(!snap) return;
