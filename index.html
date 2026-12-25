@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798202696">
+<meta name="app-build" content="1798203216">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -762,7 +762,11 @@ button{-webkit-tap-highlight-color:transparent}
 .td-r i{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1px solid var(--sub);display:grid;place-items:center}.td-r i svg{visibility:hidden}.td-r.on i{background:var(--btn);border-color:var(--btn)}.td-r.on i svg{visibility:visible}
 .td-r b{font-size:14px;font-weight:500;letter-spacing:-.03em}.td-r span{font-size:14px;line-height:20px;font-weight:600}.td-r small{display:block;font-size:12px;line-height:18px;font-weight:400;color:var(--sub)}
 .td-b{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--bg);box-shadow:0 48px 0 var(--bg);z-index:2}.td-b button{flex:none}
-.p28{padding:0 16px 14px;margin-top:8px;border-radius:16px;background:var(--card)}.p28 .td-h{margin:0;padding:12px 0 4px;font-size:13px;color:var(--sub)}.p28 p{margin:0;font-size:15px;line-height:24px;font-weight:600}.p28 p b{font-weight:500;letter-spacing:-.03em;margin-right:10px}.p28 small{display:block;margin-top:4px;font-size:12px;line-height:18px;color:var(--sub)}
+/* 路線切換 */
+.rts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;margin-top:16px;border-radius:28px;border:1px solid var(--line);background:var(--card)}
+.rts button{min-height:48px;padding:4px 8px;border:0;border-radius:24px;background:none;color:var(--sub);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rts b{font-size:14px;line-height:20px;font-weight:600}.rts small{font-size:12px;line-height:16px}.rts button.on{background:var(--btn);color:var(--btnInk)}
+.rts+.p3{margin-top:12px}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -960,6 +964,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media (min-width:1000px){.bz-side .blk>*{min-width:max-content!important}}
 @media (min-width:1000px){.bz-bh[draggable]{cursor:grab}.bz-bh.lift{opacity:.4}.bz-bh.swp,.bz-bc.swp{background:color-mix(in srgb,var(--accent) 12%,var(--card))}.bz-bh.swp{box-shadow:inset 0 3px 0 var(--accent)}.sheet2:not(.kp):has(.sw-l,.sw-u){width:520px}}
 @media (min-width:1000px){.bz-tl{display:flex;align-items:center;white-space:nowrap}.bz-tl select{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-radius:16px;padding:0 10px;background:var(--key);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-overflow:ellipsis}.bz-tl select:hover{border-color:var(--ink)}}
+@media (min-width:1000px){.bz-b2 .k{display:flex;justify-content:space-between;align-items:center;min-height:20px}.rts.mini{margin:-4px 0 0;padding:2px;border-radius:16px;background:none;border-color:var(--onDark)}.rts.mini button{min-height:26px;padding:0 12px;border-radius:13px;flex-direction:row;gap:6px;color:var(--onDark);white-space:nowrap}.rts.mini b{font-size:12px}.rts.mini small{font-size:11px}.rts.mini button.on{background:var(--onDark);color:var(--dark)}}
 </style>
 </head>
 <body>
@@ -1296,7 +1301,7 @@ function boardPage(){
   POPS={};
   var di=st.day,d=DATA[di],its=[];d.groups.forEach(function(g){its=its.concat(g.items);});
   var ed=function(){openDayEdit(di);},grid=h('div',{'class':'bz-bd'},[h('div',{'class':'bz-th bz-co'},['時間'])]);
-  DATA.forEach(function(x,i){var hd=h('button',{type:'button','data-di':String(i),draggable:canEdit()?'true':null,title:canEdit()?'點一下看這天；拖到另一天可以對調':null,'class':'bz-bh'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[h('span',{'class':'bz-bdd'},[x.md,h('small',{},['週'+x.wd])]),h('span',{'class':'bz-bdt'},[x.title||'（還沒有標題）'])]);grid.appendChild(hd);
+  DATA.forEach(function(x,i){var hd=h('button',{type:'button','data-di':String(i),draggable:canEdit()?'true':null,title:canEdit()?'點一下看這天；拖到另一天可以對調':null,'class':'bz-bh'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[h('span',{'class':'bz-bdd'},[x.md,h('small',{},['週'+x.wd])]),h('span',{'class':'bz-bdt'},[(hasRt(x)?x.routes[x.ri].name+'　':'')+(x.title||'（還沒有標題）')])]);grid.appendChild(hd);
     hd.addEventListener('dragstart',function(e){popClose();HD={a:i,b:-1};DRAG={id:'day'};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',x.md);}catch(z){}setTimeout(function(){hd.classList.add('lift');},0);});
     hd.addEventListener('dragend',function(){HD=null;DRAG=null;pendingR=false;render();});});
   grid.addEventListener('dragover',function(e){if(!HD)return;var c=e.target.closest('[data-di]'),b=c?+c.getAttribute('data-di'):-1;if(b===HD.a)b=-1;if(b>=0){e.preventDefault();e.dataTransfer.dropEffect='move';}if(b!==HD.b){HD.b=b;hdMark(grid,b);}});
@@ -1312,7 +1317,7 @@ function boardPage(){
   return h('div',{'class':'pg data bz-bdp'},[
     h('div',{'class':'bz-btop'},[
       h('div',{'class':'bz-b1'},[pgTop('整趟行程',[viewSeg()]),h('div',{'class':'pnum'},[h('div',{'class':'pn'},[d.md,h('span',{'class':'w'},['週'+d.wd])]),h('div',{'class':'pc2'},[h('b',{'data-dl':'1'},[daysLeft()]),h('span',{},[cityDay()])])])]),
-      h('div',{'class':'dk bz-b2'},[h('div',{'class':'k'},['當天重點']),h('div',{'class':'r'},[h('div',{'class':'t'},[h('div',{'class':'v'},[d.title||'（還沒有標題）']),h('div',{'class':'s'},[d.tip||'（還沒有提醒）'])]),canEdit()?dkTwo(di):null])]),
+      h('div',{'class':'dk bz-b2'},[h('div',{'class':'k'},['當天重點',routeSeg(di,'mini')]),h('div',{'class':'r'},[h('div',{'class':'t'},[h('div',{'class':'v'},[d.title||'（還沒有標題）']),h('div',{'class':'s'},[d.tip||'（還沒有提醒）'])]),canEdit()?dkTwo(di):null])]),
       h('div',{'class':'bz-b3'},[mt2([['已確認',String(its.filter(isConf).length),' / '+its.length+' 項'],['有訂位',String(its.filter(isBk).length),' / '+its.length+' 項']]),dayPills(canEdit()?['新增行程',function(){openStop(di,-1,null);}]:null)])]),
     w]);
 }
@@ -1416,6 +1421,7 @@ function dayPage(){
     pgTop('當天行程',[WIDE.matches?viewSeg():null,rb(time?'改成清單式':'改成時間軸',time?P_LIST:P_TIME,function(){settings.layout=time?'list':'time';saveSettings();render();})]),
     pgNum({d:cityDay(),n:d.md,sm:'週'+d.wd,c:daysLeft(),cd:1,s:'泰國 10 天 9 夜　12/26 – 1/4'}),
     dkCard('當天重點',d.title||'（還沒有標題）',d.groups.length+' 個地點・'+its.length+' 項行程',canEdit()?dkTwo(di):null),
+    routeSeg(di),
     dayPills(canEdit()?['新增行程',function(){openStop(di,tg,null);}]:null),
     LAY.mt?mt2([['已確認',String(its.filter(isConf).length),' / '+its.length+' 項'],['有訂位',String(its.filter(isBk).length),' / '+its.length+' 項']]):null,
     secT('行程清單'),
@@ -1621,7 +1627,7 @@ var more={people:clone(DEF_PEOPLE),methods:clone(DEF_METHODS),ledger:[],imp:defI
 var SYNC={mode:'local',db:null,last:{},seen:{},ready:false,canWrite:true,q:{},err:''};
 function canEdit(){return SYNC.canWrite&&!SYNC.pending&&(SYNC.mode==='local'||SYNC.ready);}
 var DAY_BASE={};DATA.forEach(function(d){DAY_BASE[d.iso]=clone(d);});
-function dayDoc(d){return {title:d.title,hotel:d.hotel,tip:d.tip,groups:d.groups};}
+function dayDoc(d){var o={title:d.title,hotel:d.hotel,tip:d.tip,groups:d.groups};if(d.routes){o.routes=d.routes;o.ri=d.ri||0;}return o;}
 function docsOf(){
   var o={};
   o['meta/people']={list:more.people};o['meta/methods']={list:more.methods};o['meta/rate']={v:String(rateStr)};
@@ -1665,7 +1671,7 @@ function saveDays(){sync();}
     if(Array.isArray(L.days))L.days.forEach(function(x){applyDay(x.iso,x.d);});
   }else{legacyLocal();}
 })();
-function applyDay(iso,d){for(var i=0;i<DATA.length;i++)if(DATA[i].iso===iso&&d&&Array.isArray(d.groups)){DATA[i].title=String(d.title||'');DATA[i].hotel=String(d.hotel||'');DATA[i].tip=String(d.tip||'');DATA[i].groups=d.groups;}}
+function applyDay(iso,d){for(var i=0;i<DATA.length;i++)if(DATA[i].iso===iso&&d&&Array.isArray(d.groups)){DATA[i].title=String(d.title||'');DATA[i].hotel=String(d.hotel||'');DATA[i].tip=String(d.tip||'');DATA[i].groups=d.groups;if(Array.isArray(d.routes)&&d.routes.length>1){DATA[i].routes=d.routes;DATA[i].ri=d.routes[d.ri]?+d.ri:0;}else{delete DATA[i].routes;delete DATA[i].ri;}}}
 /* 舊版（各自私有）資料：本機的勾選、記帳、自訂項目 */
 function legacyData(){
   var L={};try{L.chk=JSON.parse(localStorage.getItem('checklistStateTH')||'[]')||[];}catch(e){L.chk=[];}
@@ -1750,7 +1756,8 @@ async function runSheet(){
 }
 /* ---------- 兩天行程對調 ---------- */
 var P_SWAP='<path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/>',TOAST=null;
-function dayCont(d){return clone({title:d.title,tip:d.tip,groups:d.groups});}
+function dayCont(d){var o={title:d.title,tip:d.tip,groups:d.groups};if(d.routes){o.routes=d.routes;o.ri=d.ri;}return clone(o);}
+function rtPut(d,o){if(o.routes){d.routes=clone(o.routes);d.ri=o.ri;}else{delete d.routes;delete d.ri;}}
 function bkIn(i){var a=[];DATA[i].groups.forEach(function(g){g.items.forEach(function(x){if(isBk(x))a.push(x);});});return a;}
 /* 把一天拆成「留下的（有訂位）」和「要走的」 */
 function dayParts(d,keep){
@@ -1779,12 +1786,12 @@ function dayJoin(stay,go){
 function swapDays(a,b,keep){
   var A=DATA[a],B=DATA[b],oa=dayCont(A),ob=dayCont(B),pa=dayParts(A,keep),pb=dayParts(B,keep),ga=dayJoin(pa.stay,pb.go),gb=dayJoin(pb.stay,pa.go);
   if(!ga.length||!gb.length)return window.alert((ga.length?B:A).md+' 會變成空的，請改用「全部一起對調」。');
-  A.title=ob.title;A.tip=ob.tip;A.groups=ga;B.title=oa.title;B.tip=oa.tip;B.groups=gb;
+  A.title=ob.title;A.tip=ob.tip;A.groups=ga;B.title=oa.title;B.tip=oa.tip;B.groups=gb;rtPut(A,ob);rtPut(B,oa);
   st.open={};st.bk={};st.adding={};st.pop=null;saveDays();render();
   var sig=J([dayCont(A),dayCont(B)]);
   toast('已對調 '+A.md+' 和 '+B.md,'復原',function(){
     if(J([dayCont(DATA[a]),dayCont(DATA[b])])!==sig)return window.alert('對調之後行程又有更新，沒辦法直接復原。可以再對調一次。');
-    [[a,oa],[b,ob]].forEach(function(x){DATA[x[0]].title=x[1].title;DATA[x[0]].tip=x[1].tip;DATA[x[0]].groups=clone(x[1].groups);});
+    [[a,oa],[b,ob]].forEach(function(x){DATA[x[0]].title=x[1].title;DATA[x[0]].tip=x[1].tip;DATA[x[0]].groups=clone(x[1].groups);rtPut(DATA[x[0]],x[1]);});
     st.open={};saveDays();render();toast('已復原');
   });
 }
@@ -1838,72 +1845,90 @@ async function runLunch(){
     if(done){render();toast('午餐已對調：12/28 牛肉麵、12/29 船麵');}
   }catch(e){alert('午餐對調沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
-/* 使用者 12/25 指定：12/28 把推薦的路線一、二合成一條順路的，建議放在各標題底下（取代原本的 Ekkamai 匯入） */
-var PLAN28={id:'2026-12-28-plan',iso:'2026-12-28',title:'Ekkamai 咖啡陶器｜Dib Bangkok　居酒屋',
- tip:'Dib 先上官網訂 13:00 或 13:30。A KEEN HOUSE 17:30 關，16:00 左右要到。按摩改 20:00，晚餐不用趕。',
- groups:[
- {name:'Ekkamai 巷弄',kind:'咖啡・選物',items:[{m:/^cone number 9/i,n:'Cone Number 9 : Coffee & Clay',k:'庭院咖啡，可以買手工陶杯；點玫瑰柚子美式\n怎麼去：BTS Ekkamai 站叫車進巷；週一 09:00–18:00',s:'10:00',e:'11:30',st:'plan',q:'Cone Number 9 Coffee & Clay Bangkok'}],alts:[
-   {m:/^kaizen/i,n:'Kaizen Coffee Ekamai',d:'想吃豐盛早午餐就換這家；點泰奶濃縮奶蓋。週一 07:30–16:30',q:'Kaizen Coffee Ekamai Bangkok'},
-   {m:/^wattana/i,n:'Wattana Panich 牛肉麵',d:'就在 Cone Number 9 旁邊，可以代替 Kao Piak Sen 當午餐。10:00–19:00',q:'Wattana Panich Bangkok'},
-   {m:/^tealily/i,n:'Tealily Café Ekkamai',d:'抹茶；週一 11:00–17:30，沒有香蕉太妃派',q:'Tealily Cafe Ekkamai Bangkok'},
-   {m:/^eich/i,n:'EICH.bkk',d:'可頌、烘焙甜點；08:00–22:00',q:'Eich.bkk Ekkamai Bangkok'}]},
- {name:'BTS Ekkamai 午餐',kind:'午餐',items:[{m:/^kao piak sen/i,n:'Kao Piak Sen（Ekkamai Corner）',k:'泰越料理，可以邊吃邊看 BTS；點冬蔭豬肋骨粉、炸米卷、蛋黃咖啡\n怎麼去：BTS Ekkamai 站 4 號出口；11:00–21:00',s:'11:50',e:'13:00',st:'plan',q:'Kao Piak Sen Ekkamai Corner Bangkok'}],alts:[
-   {m:/^phed mark/i,n:'Phed Mark 打拋飯',d:'也在 BTS Ekkamai 站旁，午餐可以換這家；很辣。10:00–19:00',q:'Phed Mark Bangkok'},
-   {m:/^f\.i\.x/i,n:'F.I.X. Ekkamai',d:'BTS 旁的精品咖啡，提早到可以先坐；週一 07:00–16:00',q:'F.I.X. Ekkamai Bangkok'}]},
- {name:'Dib Bangkok（Sukhumvit 40）',kind:'看展・下午茶',items:[
-   {m:/^dib bangkok(?!.*→)/i,n:'Dib Bangkok',k:'當代藝術博物館，留 2–2.5 小時；看三層展廳、The Chapel、雕塑庭院\n怎麼去：從 Ekkamai Corner 叫車 3–5 分鐘；10:00–19:00',s:'13:15',e:'15:45',st:'plan',q:'Dib Bangkok'},
-   {m:/keen house/i,n:'A KEEN HOUSE',k:'玻璃屋咖啡，同一條巷子，走路或叫車 2–3 分鐘\n09:00–17:30',s:'16:00',e:'17:20',st:'plan',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'}],alts:[
-   {m:/^watthu/i,n:'Watthu-Dib 餐酒館',d:'Dib 館內，不用門票；輕食、咖啡、調酒',q:'Watthu-Dib Bistro & Bar Bangkok'},
-   {m:/straight up/i,n:'Straight Up 日落場（James Turrell）',d:'要另外買票，時間以官網為準；要看的話，晚餐和按摩都往後移',q:'Dib Bangkok'}]},
- {name:'Ekkamai 晚餐',kind:'居酒屋',items:[{m:/so delicious/i,n:'Why So Delicious - YSD.bkk',k:'創意日式居酒屋，฿400–800\n怎麼去：從 KEEN HOUSE 叫車；週一 17:00–24:00',s:'17:50',e:'19:20',st:'plan',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'}],alts:[
-   {m:/^featherstone/i,n:'Featherstone Bistro Café',d:'復古餐廳＋選物，想吃西餐就換這家，建議訂位；11:30–22:00',q:'Featherstone Bistro Cafe Ekkamai 12 Bangkok'}]}]};
-function plan28Make(){
-  var di=DATA.findIndex(function(d){return d.iso===PLAN28.iso;}),d=DATA[di],pool=[],pend=null,spa=[],moved=[];
-  d.groups.forEach(function(g){g.items.forEach(function(x){pool.push({x:clone(x),g:g,alt:false,pend:isPend(g)});});g.alts.forEach(function(x){pool.push({x:clone(x),g:g,alt:true,pend:isPend(g)});});if(isPend(g)&&!pend)pend={name:g.name,kind:g.kind,items:[],alts:[],notes:[]};});
-  if(!pend)pend={name:'待定行程',kind:'建議時間',items:[],alts:[],notes:[]};
-  d.groups.forEach(function(g){pend.notes=pend.notes.concat(g.notes||[]);});
-  var take=function(re){var h=pool.filter(function(o){return re.test(o.x.n);});pool=pool.filter(function(o){return h.indexOf(o)<0;});return h;};
-  var gs=PLAN28.groups.map(function(g){return {name:g.name,kind:g.kind,notes:[],items:g.items.map(function(p){
-      var bk=take(p.m).filter(function(o){return !o.alt&&isBk(o.x);})[0],o=clone({n:p.n,k:p.k,s:p.s,e:p.e,st:p.st,q:p.q});if(bk)o=bk.x; /* 已訂位的保留原本時間 */return o;}),
-    alts:g.alts.map(function(p){var bk=take(p.m).filter(function(o){return !o.alt&&isBk(o.x);})[0];if(bk){pend.items.push(bk.x);return null;}return {n:p.n,d:p.d,q:p.q};}).filter(Boolean)};});
-  pool.forEach(function(o){
-    if(o.alt){pend.alts.push(o.x);return;}
-    if(/^let.?s relax/i.test(o.x.n)&&!o.pend){if(o.x.s==='19:30'&&!isBk(o.x))o.x.s='20:00';spa.push({name:o.g.name,kind:o.g.kind,items:[o.x],alts:[],notes:[]});return;}
-    if(isBk(o.x)&&!o.pend){spa.push({name:o.g.name,kind:o.g.kind,items:[o.x],alts:[],notes:[]});return;}
-    if(!o.pend){moved.push(o.x.n);o.x.st='tbd';}
-    putByTime(pend.items,o.x);
-  });
-  gs=gs.concat(spa).map(function(g,i){return [g,i];}).sort(function(a,b){var x=a[0].items[0].s,y=b[0].items[0].s;return x<y?-1:x>y?1:a[1]-b[1];}).map(function(z){return z[0];});
-  if(pend.items.length)gs.push(pend);else if(pend.alts.length)gs[0].alts=gs[0].alts.concat(pend.alts);
-  return {di:di,groups:gs,moved:moved};
+/* ---------- 一天可以有兩條路線，切換時待定行程共用 ----------
+   d.routes=[{name,sub,title,tip,groups}]，d.ri＝現在用哪一條；用中的那條內容在 d.groups，routes 裡只留名字 */
+function hasRt(d){return Array.isArray(d.routes)&&d.routes.length>1;}
+function switchRoute(di,k){
+  var d=DATA[di];if(!hasRt(d)||k===d.ri||!d.routes[k])return;
+  var on=[],pend=[];d.groups.forEach(function(g){(isPend(g)?pend:on).push(g);});
+  var a=d.routes[d.ri],b=d.routes[k];
+  d.routes[d.ri]={name:a.name,sub:a.sub||'',title:d.title,tip:d.tip,groups:on};
+  d.title=b.title||'';d.tip=b.tip||'';d.groups=clone(b.groups||[]).concat(pend);
+  d.routes[k]={name:b.name,sub:b.sub||''};d.ri=k;
+  st.day=di;st.open={};st.pop=null;st.adding={};st.bk={};saveDays();render();
 }
-async function runPlan28(){
-  var A=PLAN28,sec=document.getElementById('fbAdminSec');
-  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
-  try{var m=await SYNC.db.doc('data/import-'+A.id).get();if(m.exists)return;}catch(e){return;}
-  if(!sh2.hidden)return;
-  var P=plan28Make(),di=P.di,sig=J(DATA[di].groups);
-  var ok=h('button',{type:'button','class':'btn-s'},['換成這個行程']);
-  ok.addEventListener('click',async function(){
-    ok.disabled=true;
-    try{
-      var old=clone(dayDoc(DATA[di]));
-      await SYNC.db.doc('data/backup-'+A.id).set({at:Date.now(),days:[{iso:A.iso,d:old}]});
-      if(J(DATA[di].groups)!==sig){closeSheet2();window.alert('行程剛剛有更新，請重新整理網頁再試一次。');return;}
-      DATA[di].groups=P.groups;DATA[di].title=A.title;DATA[di].tip=A.tip;sync();
-      await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
-      await SYNC.db.doc('data/import-'+A.id).set({at:Date.now(),n:1});
-      closeSheet2();st.day=di;st.tab='day';st.open={};st.pop=null;render();
-      var now=J(dayDoc(DATA[di]));
-      toast('12/28 已換好','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('換好之後行程又有更新，沒辦法直接復原。');DATA[di].title=old.title;DATA[di].tip=old.tip;DATA[di].groups=clone(old.groups);st.open={};saveDays();render();toast('已復原');});
-    }catch(e){ok.disabled=false;alert('沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+function routeSeg(di,cls){
+  var d=DATA[di];if(!hasRt(d))return null;
+  return h('div',{'class':'rts'+(cls?' '+cls:''),role:'group','aria-label':d.md+' 路線'},d.routes.map(function(r,k){return h('button',{type:'button','class':k===d.ri?'on':'','aria-pressed':String(k===d.ri),disabled:canEdit()?null:'disabled',onclick:function(){switchRoute(di,k);}},[h('b',{},[r.name]),r.sub?h('small',{},[r.sub]):null]);}));
+}
+/* 使用者 12/25 指定：12/28 放推薦文的路線一、路線二，打開就能切換 */
+var R28={id:'2026-12-28-routes',iso:'2026-12-28',
+ use:/^(cone number 9|kaizen|wattana|tealily|eich|kao piak sen|phed mark|f\.i\.x|dib bangkok(?!.*→)|a keen house|watthu|straight up|why so delicious|featherstone)/i,
+ routes:[
+ {name:'路線一',sub:'最順路',title:'Kao Piak Sen｜Dib Bangkok　KEEN HOUSE',tip:'動線最順，不用折返。Dib 先上官網訂 13:00 或 13:30。A KEEN HOUSE 17:30 關，16:00 左右要到。',groups:[
+  {name:'BTS Ekkamai 午餐',kind:'午餐',items:[{n:'Kao Piak Sen（Ekkamai Corner）',k:'泰越料理，邊吃邊看 BTS；點冬蔭豬肋骨粉、炸米卷、蛋黃咖啡\n怎麼去：BTS Ekkamai 站 4 號出口；11:00–21:00',s:'11:30',e:'13:00',st:'plan',q:'Kao Piak Sen Ekkamai Corner Bangkok'}],alts:[
+    {n:'F.I.X. Ekkamai',d:'BTS 旁的精品咖啡，提早到可以先坐；週一 07:00–16:00',q:'F.I.X. Ekkamai Bangkok'},
+    {n:'Phed Mark 打拋飯',d:'也在 BTS Ekkamai 站旁，可以換這家；很辣。10:00–19:00',q:'Phed Mark Bangkok'}]},
+  {name:'Sukhumvit 40',kind:'看展・下午茶',items:[
+    {n:'Dib Bangkok',k:'留 2–2.5 小時：三層展廳、The Chapel、雕塑庭院\n怎麼去：從 Ekkamai Corner 叫車 3–5 分鐘；10:00–19:00',s:'13:15',e:'15:45',st:'plan',q:'Dib Bangkok'},
+    {n:'A KEEN HOUSE',k:'玻璃屋咖啡＋小藝廊\n怎麼去：同一條巷子，走路或叫車 2–3 分鐘；09:00–17:30',s:'16:00',e:'17:30',st:'plan',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'}],alts:[
+    {n:'Watthu-Dib 餐酒館',d:'Dib 館內，不用門票；輕食、咖啡、調酒',q:'Watthu-Dib Bistro & Bar Bangkok'},
+    {n:'Why So Delicious - YSD.bkk',d:'晚餐：創意日式居酒屋，฿400–800；週一 17:00–24:00',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'},
+    {n:'Featherstone Bistro Café',d:'晚餐：復古餐廳＋選物，建議訂位；11:30–22:00',q:'Featherstone Bistro Cafe Ekkamai 12 Bangkok'}]}]},
+ {name:'路線二',sub:'咖啡＋選物',title:'咖啡陶器｜Dib Bangkok　居酒屋',tip:'早上喝咖啡買陶杯，下午看展。Dib 先上官網訂 14:00 場；日落場要另外買票。',spa:'20:45',groups:[
+  {name:'Ekkamai 巷弄',kind:'早午餐・選物',items:[{n:'Cone Number 9 : Coffee & Clay',k:'庭院咖啡，可以買手工陶杯；點玫瑰柚子美式\n怎麼去：BTS Ekkamai 站叫車進巷；週一 09:00–18:00',s:'10:30',e:'12:30',st:'plan',q:'Cone Number 9 Coffee & Clay Bangkok'}],alts:[
+    {n:'Kaizen Coffee Ekamai',d:'和 Cone Number 9 二選一：想吃豐盛早午餐選這家，點泰奶濃縮奶蓋、椰子咖啡奶蓋。週一 07:30–16:30',q:'Kaizen Coffee Ekamai Bangkok'},
+    {n:'Tealily Café Ekkamai',d:'順遊抹茶；週一 11:00–17:30，沒有香蕉太妃派',q:'Tealily Cafe Ekkamai Bangkok'},
+    {n:'Wattana Panich 牛肉麵',d:'就在 Cone Number 9 旁邊；10:00–19:00',q:'Wattana Panich Bangkok'},
+    {n:'EICH.bkk',d:'可頌、烘焙甜點；08:00–22:00',q:'Eich.bkk Ekkamai Bangkok'}]},
+  {name:'Dib Bangkok',kind:'輕食・看展',items:[
+    {n:'Watthu-Dib 餐酒館',k:'館內輕食或喝杯飲料休息，不用門票',s:'13:00',e:'14:00',st:'plan',q:'Watthu-Dib Bistro & Bar Bangkok'},
+    {n:'Dib Bangkok',k:'深度看展：三層展廳、The Chapel、雕塑庭院\n10:00–19:00，展廳提早 15 分鐘關',s:'14:00',e:'18:30',st:'plan',q:'Dib Bangkok'}],alts:[
+    {n:'Straight Up 日落場（James Turrell）',d:'要另外買票，時間以官網為準；看的話晚餐和按摩往後移',q:'Dib Bangkok'},
+    {n:'A KEEN HOUSE',d:'同一條巷子的玻璃屋咖啡，看展中間想休息可以去；09:00–17:30',q:'A KEEN HOUSE Sukhumvit 40 Bangkok'}]},
+  {name:'Ekkamai 晚餐',kind:'居酒屋',items:[{n:'Why So Delicious - YSD.bkk',k:'創意日式居酒屋，฿400–800\n怎麼去：從 Dib 叫車；週一 17:00–24:00',s:'18:50',e:'20:20',st:'plan',q:'Why So Delicious YSD.bkk Ekkamai Bangkok'}],alts:[
+    {n:'Featherstone Bistro Café',d:'復古餐廳＋選物，想吃西餐就換這家，建議訂位；11:30–22:00',q:'Featherstone Bistro Cafe Ekkamai 12 Bangkok'}]}]}]};
+/* 原本已定的：按摩和有訂位的兩條路線都放；推薦文已有的不重複放；其他移到待定，不刪 */
+function r28Make(d){
+  var pend=null,both=[],pi=[],pa=[],no=[];
+  d.groups.forEach(function(g){
+    var p=isPend(g);if(p&&!pend)pend={name:g.name,kind:g.kind,items:pi,alts:pa,notes:no};
+    (g.notes||[]).forEach(function(n){no.push(n);});
+    g.items.forEach(function(x0){var x=clone(x0);
+      if(!p&&(isBk(x)||/^let.?s relax/i.test(x.n))){both.push({name:g.name,kind:g.kind,items:[x],alts:[],notes:[]});return;}
+      if(R28.use.test(x.n)&&!isBk(x))return;
+      if(!p)x.st='tbd';putByTime(pi,x);});
+    g.alts.forEach(function(a){if(!R28.use.test(a.n))pa.push(clone(a));});
   });
-  S2={k:'stop'};
-  showSheet2('12/28 新行程',[h('div',{'class':'sh-top'},[h('h2',{},['12/28 換成這樣']),xClose()])].concat(P.groups.filter(function(g){return !isPend(g);}).map(function(g){
-      return h('div',{'class':'p28'},[h('h3',{'class':'td-h'},[g.name])].concat(g.items.map(function(x){return h('p',{},[h('b',{},[x.s+(x.e?'–'+x.e:'')]),x.n]);}),g.alts.length?[h('small',{},['建議：'+g.alts.map(function(a){return a.n;}).join('、')])]:[]));}),
-    [P.moved.length?h('p',{'class':'sw-p'},['移到待定，不會刪：'+P.moved.join('、')]):null,
-    h('div',{'class':'sw-b td-b'},[ok,h('button',{type:'button','class':'sw-2',onclick:closeSheet2},['先不要'])])]));
-  await new Promise(function(r){var t=setInterval(function(){if(sh2.hidden){clearInterval(t);r();}},300);});
+  if(!pend&&(pi.length||pa.length))pend={name:'待定行程',kind:'建議時間',items:pi,alts:pa,notes:no};
+  var rs=R28.routes.map(function(r){
+    var ex=clone(both);ex.forEach(function(g){var x=g.items[0];if(r.spa&&/^let.?s relax/i.test(x.n)&&!isBk(x))x.s=r.spa;});
+    var gs=clone(r.groups).map(function(g){g.notes=[];return g;}).filter(function(g){g.items=g.items.filter(function(x){return !both.some(function(o){return o.items[0].n===x.n;});});return g.items.length;}).concat(ex);
+    gs=gs.map(function(g,i){return [g,i];}).sort(function(a,b){var x=a[0].items[0].s,y=b[0].items[0].s;return x<y?-1:x>y?1:a[1]-b[1];}).map(function(z){return z[0];});
+    return {name:r.name,sub:r.sub,title:r.title,tip:r.tip,groups:gs};});
+  if(pend&&!pi.length&&pa.length){rs.forEach(function(r){r.groups[0].alts=r.groups[0].alts.concat(clone(pa));});pend=null;}
+  if(pend&&!pi.length)pend=null;
+  return {rs:rs,pend:pend};
+}
+function dayPut(d,o){d.title=o.title;d.tip=o.tip;d.hotel=o.hotel;d.groups=clone(o.groups);if(o.routes){d.routes=clone(o.routes);d.ri=o.ri;}else{delete d.routes;delete d.ri;}}
+async function runRoutes28(){
+  var A=R28,sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{
+    var m=await SYNC.db.doc('data/import-'+A.id).get();if(m.exists)return;
+    var di=DATA.findIndex(function(d){return d.iso===A.iso;}),d=DATA[di];
+    if(!hasRt(d)){
+      await SYNC.db.doc('data/backup-'+A.id).set({at:Date.now(),days:[{iso:A.iso,d:clone(dayDoc(d))}]});
+      d=DATA[di];var old=clone(dayDoc(d)),R=r28Make(d),f=R.rs[0];
+      d.title=f.title;d.tip=f.tip;d.groups=f.groups.concat(R.pend?[R.pend]:[]);
+      d.routes=[{name:f.name,sub:f.sub}].concat(R.rs.slice(1));d.ri=0;
+      sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+    }
+    await SYNC.db.doc('data/import-'+A.id).set({at:Date.now(),n:1});
+    if(old){st.day=di;st.tab='day';st.open={};st.pop=null;render();
+      var now=J(dayDoc(DATA[di]));
+      toast('12/28 有兩條路線可以切換','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('12/28 已經又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});}
+  }catch(e){alert('路線沒有加入完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
 /* 使用者 12/25 指定：12/27 改成 HARUDOT → 嵩越路 → ICONSIAM，並清掉整趟重複的行程（先列清單給她勾） */
 var TIDY={id:'2026-12-27-tidy',iso:'2026-12-27',title:'HARUDOT｜嵩越路　ICONSIAM',
@@ -1989,6 +2014,7 @@ async function runTidy(){
       toast('已整理好','復原',function(){if(J(DATA.map(dayDoc))!==now)return window.alert('整理之後行程又有更新，沒辦法直接復原。');DATA.forEach(function(d,i){d.title=old[i].title;d.tip=old[i].tip;d.hotel=old[i].hotel;d.groups=clone(old[i].groups);});st.open={};saveDays();render();toast('已復原');});
     }catch(e){ok.disabled=false;alert('整理沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
   });
+  if(TOAST){clearTimeout(TOAST.t);TOAST.el.remove();TOAST=null;}
   S2={k:'stop'};
   showSheet2('整理行程',[h('div',{'class':'sh-top'},[h('h2',{},['整理行程']),xClose()]),
     h('h3',{'class':'td-h'},['12/27 改成']),h('ul',{'class':'sw-u'},TIDY.groups.map(function(g){var x=g.items[0];return h('li',{},[x.s+(x.e?'–'+x.e:'')+'　'+x.n]);})),
@@ -2008,7 +2034,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runPlan28).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2730,7 +2756,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.6.2';
+var PAGE_VER='v5.7';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
