@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798178190">
+<meta name="app-build" content="1798178330">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -997,8 +997,8 @@ function chkPanel(){
     pgNum({d:'已完成',n:String(c.done),sm:'/ '+c.total+' 項',c:daysLeft(),cd:1,s:'泰國 10 天 9 夜　12/26 – 1/4'}),
     blk2([{id:'imp',n:'重要確認',v:cn(more.imp)+' / '+more.imp.length,q:'已完成 '+pct(cn(more.imp),more.imp.length)+'%',w:more.imp.length,on:imp},{id:'per',n:mineName(),v:cn(per)+' / '+per.length,q:'已完成 '+pct(cn(per),per.length)+'%',w:per.length,on:!imp}],function(v){st.chk=v;st.edit=null;render();}),
     dkCard(nx?'下一個還沒完成':(imp?'重要確認':mineName()),nx?nx.t:(arr.length?'全部完成':'還沒有項目'),nx?(who?'還差：'+miss.map(function(p){return pLabel(p.id);}).join('、'):nx.n||''):'',nx&&!ro?dkBtn('完成',function(){if(who)ckSet(nx,who.id,true);else nx.c=true;save();},'完成 '+nx.t+(who?'（'+pLabel(who.id)+'）':'')):null),
-    ro?null:pills3([[imp?'新增項目':'新增物品',function(){arr.push(imp?{id:uid('i'),t:'',n:null,a:null,c:false}:{t:'',c:false});st.edit=(imp?'imp':'per')+'-'+(arr.length-1);render();}]]),
-    secT(imp?'出發前必須處理':mineName(),'已完成 '+cn(arr)+' / '+arr.length),cx]);
+    secT(imp?'出發前必須處理':mineName(),'已完成 '+cn(arr)+' / '+arr.length),cx,
+    ro?null:pills3([[imp?'新增項目':'新增物品',function(){arr.push(imp?{id:uid('i'),t:'',n:null,a:null,c:false}:{t:'',c:false});st.edit=(imp?'imp':'per')+'-'+(arr.length-1);render();}]])]);
 }
 
 /* ---------- 匯率／記帳（數據型） ---------- */
@@ -1986,7 +1986,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.4.1';
+var PAGE_VER='v5.4.2';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
