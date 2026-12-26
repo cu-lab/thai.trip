@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798216451">
+<meta name="app-build" content="1798273982">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -2078,6 +2078,32 @@ async function runDayPlan(P,id,md){
     toast(md+' 已換成新版','復原',function(){if(J(DATA.map(dayDoc))!==now)return window.alert('行程又有更新，沒辦法直接復原。');DATA.forEach(function(d,i){dayPut(d,old[i]);});st.open={};saveDays();render();toast('已復原');});
   }catch(e){alert(md+' 沒有換成功，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
+/* 使用者 12/26 15:27 貼文指定：今晚晚餐建議，放進 12/26 Asok 晚餐的虛線欄位 */
+var EAT26={id:'2026-12-26-dinner',iso:'2026-12-26',keys:[/baan ying/i,/kub\s*kao/i,/nara thai/i,/madam saranair/i,/mariga/i],alts:[
+ {n:'Baan Ying（Terminal 21，5 樓）',d:'最省：家常泰菜，人均約 ฿200–400。點滑蛋蓋飯、炸雞翅、泰式炒河粉，兩人 2–3 道剛好。走路約 10 分鐘；22:00 關',q:'Baan Ying Terminal 21 Asok Bangkok'},
+ {n:'KubKao\' KubPla 吃飯吃魚（Terminal 21，5 樓）',d:'現代泰菜，人均約 ฿400–800。點咖哩炒蟹肉、柚子鮮蝦沙拉、蟹肉咖哩配蝶豆花米線。走路約 10 分鐘；22:00 關',q:'KubKao KubPla Terminal 21 Asok Bangkok'},
+ {n:'Nara Thai Cuisine（Terminal 21，3 樓）',d:'環境較安靜，人均約 ฿500–900。點大城船麵、冬陰功蝦湯、泰式炒河粉。走路約 10 分鐘；22:00 關',q:'Nara Thai Cuisine Terminal 21 Asoke Bangkok'},
+ {n:'Madam Saranair',d:'獨立餐廳，iPad 點餐可以調辣度，人均約 ฿300–600。點瑪莎曼咖哩配烤餅、大蝦粉絲煲、脆皮五花肉。Sukhumvit 21 巷內，走路約 9 分鐘；23:00 關',q:'Madam Saranair Thai Food Restaurant Bangkok'},
+ {n:'Mariga（飯店 1 樓）',d:'累了不想出門就吃這家，人均約 ฿500–1,000。點軟殼蟹咖哩、大頭蝦冬陰功湯、魚露炸鱸魚。23:00 關',q:'Mariga Samala Bangkok Sukhumvit 15'}]};
+async function runEat26(){
+  var P=EAT26,sec=document.getElementById('fbAdminSec');
+  if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
+  try{
+    if((await SYNC.db.doc('data/import-'+P.id).get()).exists)return;
+    var di=DATA.findIndex(function(d){return d.iso===P.iso;});
+    await SYNC.db.doc('data/backup-'+P.id).set({at:Date.now(),days:[{iso:P.iso,d:clone(dayDoc(DATA[di]))}]});
+    var d=DATA[di],old=clone(dayDoc(d)),gs=d.groups.filter(function(g){return !isPend(g);}),
+      hit=function(re){return gs.find(function(g){return re.test(g.name+' '+(g.kind||''))||g.items.some(function(x){return re.test(x.n);});});},
+      g=hit(/terminal 21/i)||hit(/asok|晚餐/i)||gs[gs.length-1]||d.groups[0];
+    var add=P.alts.filter(function(a,i){return !d.groups.some(function(o){return o.items.concat(o.alts).some(function(x){return P.keys[i].test(x.n);});});});
+    g.alts=clone(add).concat(g.alts);
+    sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
+    await SYNC.db.doc('data/import-'+P.id).set({at:Date.now(),n:add.length});
+    TIDY.ran=true;st.day=di;st.tab='day';st.open={};st.pop=null;st.open[di+'-'+DATA[di].groups.findIndex(function(x){return add.length&&x.alts.some(function(a){return a.n===add[0].n;});})]=true;render();
+    var now=J(dayDoc(DATA[di]));
+    toast('今晚加了 '+add.length+' 個晚餐建議','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('12/26 又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});
+  }catch(e){alert('晚餐建議沒有加入，請截圖給 Claude：'+(e&&(e.code||e.message)));}
+}
 async function runTidy(){
   var id=TIDY.id,sec=document.getElementById('fbAdminSec');
   if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
@@ -2121,7 +2147,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runDay29).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runDay29).then(runEat26).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2843,7 +2869,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.8.1';
+var PAGE_VER='v5.8.2';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
