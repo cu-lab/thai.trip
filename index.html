@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798273982">
+<meta name="app-build" content="1798276143">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -2085,8 +2085,16 @@ var EAT26={id:'2026-12-26-dinner',iso:'2026-12-26',keys:[/baan ying/i,/kub\s*kao
  {n:'Nara Thai Cuisine（Terminal 21，3 樓）',d:'環境較安靜，人均約 ฿500–900。點大城船麵、冬陰功蝦湯、泰式炒河粉。走路約 10 分鐘；22:00 關',q:'Nara Thai Cuisine Terminal 21 Asoke Bangkok'},
  {n:'Madam Saranair',d:'獨立餐廳，iPad 點餐可以調辣度，人均約 ฿300–600。點瑪莎曼咖哩配烤餅、大蝦粉絲煲、脆皮五花肉。Sukhumvit 21 巷內，走路約 9 分鐘；23:00 關',q:'Madam Saranair Thai Food Restaurant Bangkok'},
  {n:'Mariga（飯店 1 樓）',d:'累了不想出門就吃這家，人均約 ฿500–1,000。點軟殼蟹咖哩、大頭蝦冬陰功湯、魚露炸鱸魚。23:00 關',q:'Mariga Samala Bangkok Sukhumvit 15'}]};
-async function runEat26(){
-  var P=EAT26,sec=document.getElementById('fbAdminSec');
+/* 使用者 12/26 16:04：再加「街邊特色小店」，排在前一批後面 */
+var STREET26={id:'2026-12-26-street',iso:'2026-12-26',word:'街邊小店',after:EAT26.keys,keys:[/wanakarm/i,/at isan/i,/more\s*soup/i,/chapaa/i],alts:[
+ {n:'街邊小店｜Wanakarm',d:'庭院老宅家常菜，人均約 ฿400–700。點牛肉咖哩、蟹肉咖哩炒蛋、泰式蚵仔煎。Sukhumvit 23 巷，走路約 12–15 分鐘；22:00 關',q:'Wanakarm Sukhumvit 23 Bangkok'},
+ {n:'街邊小店｜At Isan',d:'乾淨的泰東北菜，可以調辣度，人均約 ฿200–400。點炭烤豬頸肉、泰式烤雞、玉米青木瓜沙拉。較遠，搭 BTS 到 Phrom Phong，5 號出口走 3 分鐘；24:00 關，有評論說沒訂位等了快 1 小時',q:'At Isan Sukhumvit 33/1 Bangkok'},
+ {n:'街邊小店｜MoreSoup Signature Noodle',d:'泰式／越式湯河粉，฿65–95；海鮮醬拌豬肉腸泡麵 ฿78。今天 19:00 關，18:00 前就要出發。在 Asok 路北段，跟 Terminal 21 反方向',q:'MoreSoup Signature Noodle Asoke Bangkok'},
+ {n:'街邊小店｜Padthai Chapaa',d:'泰式炒河粉專門店：鮮蝦 ฿209、烤豬肉 ฿199。只有約 3 張小桌、沒有冷氣，走路約 8–10 分鐘；21:00 關',q:'Padthai Chapaa Asoke Bangkok'}]};
+async function runEat26(){return runEat(EAT26);}
+async function runStreet26(){return runEat(STREET26);}
+async function runEat(P){
+  var sec=document.getElementById('fbAdminSec');
   if(SYNC.mode!=='db'||!canEdit()||!sec||sec.hidden)return;
   try{
     if((await SYNC.db.doc('data/import-'+P.id).get()).exists)return;
@@ -2096,12 +2104,13 @@ async function runEat26(){
       hit=function(re){return gs.find(function(g){return re.test(g.name+' '+(g.kind||''))||g.items.some(function(x){return re.test(x.n);});});},
       g=hit(/terminal 21/i)||hit(/asok|晚餐/i)||gs[gs.length-1]||d.groups[0];
     var add=P.alts.filter(function(a,i){return !d.groups.some(function(o){return o.items.concat(o.alts).some(function(x){return P.keys[i].test(x.n);});});});
-    g.alts=clone(add).concat(g.alts);
+    var at=0;if(P.after)g.alts.forEach(function(a,i){if(P.after.some(function(k){return k.test(a.n);}))at=i+1;});
+    g.alts=g.alts.slice(0,at).concat(clone(add),g.alts.slice(at));
     sync();await Promise.all(Object.keys(SYNC.q).map(function(k){return SYNC.q[k];}));
     await SYNC.db.doc('data/import-'+P.id).set({at:Date.now(),n:add.length});
     TIDY.ran=true;st.day=di;st.tab='day';st.open={};st.pop=null;st.open[di+'-'+DATA[di].groups.findIndex(function(x){return add.length&&x.alts.some(function(a){return a.n===add[0].n;});})]=true;render();
     var now=J(dayDoc(DATA[di]));
-    toast('今晚加了 '+add.length+' 個晚餐建議','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('12/26 又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});
+    toast('今晚加了 '+add.length+' 個'+(P.word||'晚餐')+'建議','復原',function(){if(J(dayDoc(DATA[di]))!==now)return window.alert('12/26 又有更新，沒辦法直接復原。');dayPut(DATA[di],old);st.open={};saveDays();render();toast('已復原');});
   }catch(e){alert('晚餐建議沒有加入，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
 async function runTidy(){
@@ -2147,7 +2156,7 @@ function startShared(){
     try{if(u&&u.can){var c=await Promise.resolve(u.can('data.write'));if(c===false)SYNC.canWrite=false;}}catch(e){}
     SYNC.db=db;
     var cols=['meta','ledger','imp','days'],ok={};
-    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runDay29).then(runEat26).then(runTidy);},800);}}
+    function maybeReady(){if(!SYNC.ready&&cols.every(function(c){return ok[c];})){SYNC.ready=true;SYNC.mode='db';SYNC.pending=false;clearTimeout(giveUp);softRender();maybeMigrate();if(!Object.keys(SYNC.last).length&&canEdit())sync();setTimeout(function(){runImport().then(runSheet).then(runLunch).then(runRoutes28).then(runPick28).then(runDrop28).then(runDay27).then(runDay29).then(runEat26).then(runStreet26).then(runTidy);},800);}}
     var first={};
     cols.forEach(function(c){
       db.collection(c).onSnapshot(function(snap){
@@ -2869,7 +2878,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.8.2';
+var PAGE_VER='v5.8.3';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
