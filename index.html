@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798350451">
+<meta name="app-build" content="1798351311">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -776,6 +776,13 @@ button{-webkit-tap-highlight-color:transparent}
 @media (max-height:620px){.kpd{height:36px}}
 @media (prefers-reduced-motion:reduce){.ldh svg,.bz-day svg{transition:none}}
 .kpday{display:flex;justify-content:center}.kpday .kpd select{font-size:16px;font-weight:600}
+/* 分析花費 */
+.ana{padding:20px 14px 4px}.ana .rg{display:flex;justify-content:center;margin-bottom:12px}
+.al button{width:100%;min-height:48px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;display:flex;align-items:center;gap:8px;cursor:pointer}
+.al i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--line)}.al .on i{background:var(--accent)}.al span{flex:1;min-width:0}.al .on span{font-weight:600}
+.al small{margin-left:8px;font-size:12px;font-weight:400;color:var(--sub)}.al b{font-weight:500;letter-spacing:-.03em}.al em{width:40px;text-align:right;font-style:normal;font-size:12px;color:var(--sub)}.al .on em{color:var(--accent);font-weight:600}
+.pg>.ana+.cht{margin-top:16px}
+.aetc>div:not(.empty){display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line)}.aetc>div:last-child{border:0}.aetc .l{flex:1;min-width:0}.aetc b,.aetc small{display:block}.aetc b{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}.aetc small{font-size:12px;line-height:16px;color:var(--sub)}.aetc .kpd select{background:var(--key)}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -975,6 +982,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media (min-width:1000px){.bz-tl{display:flex;align-items:center;white-space:nowrap}.bz-tl select{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-radius:16px;padding:0 10px;background:var(--key);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-overflow:ellipsis}.bz-tl select:hover{border-color:var(--ink)}}
 @media (min-width:1000px){.bz-b2 .k{display:flex;justify-content:space-between;align-items:center;min-height:20px}}
 @media (min-width:1000px){.bz-t6{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.7fr) minmax(0,.9fr) 96px 110px}.bz-day .bz-c0 b{font-size:15px}.bz-t6.in .bz-c0{padding-left:24px}.bz-t6.in .mn{font-size:14px;font-weight:500}.bz-ch{font-size:13px;font-weight:600;margin:4px 0 8px}}
+@media (min-width:1000px){.bz-pana .bz-low{grid-template-columns:minmax(0,1fr) minmax(320px,420px)}.bz-pana .aetc{border-radius:0;background:none;border:0}.bz-pana .ana{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:20px 24px}.bz-pana .ana .rg{margin:0}.bz-pana .al button{min-height:42px}.bz-pana .al button:first-child{border-top:0}}
 </style>
 </head>
 <body>
@@ -1351,7 +1359,7 @@ function dPage(top,low,cls){return h('div',{'class':'pg data bz-bdp '+cls},[top,
 
 /* 今日提醒：10 天總表 */
 function deskTip(){
-  var di=st.day,d=DATA[di],c=chkCount(),ed=function(){openDayEdit(st.day);},cnt=DATA.map(function(x){return x.groups.reduce(function(a,g){return a+g.items.length;},0);}),sp=daySpend(),mx=Math.max.apply(null,sp)||1;
+  var di=st.day,d=DATA[di],c=chkCount(),ed=function(){openDayEdit(st.day);},cnt=DATA.map(function(x){return x.groups.reduce(function(a,g){return a+g.items.length;},0);}),sp=daySpend(),hl=todayI()>=0?todayI():di,mx=Math.max.apply(null,sp)||1;
   var N=48,on=c.total?Math.round(N*c.done/c.total):0,sg='2 '+(2*Math.PI*62/N-2).toFixed(3),ar=[];for(var i=0;i<on;i++)ar.push(sg);var red=on?ar.join(' ').replace(/ [\d.]+$/,'')+' 400':'0 400';
   var rows=DATA.map(function(x,i){var al=[];x.groups.forEach(function(g){g.alts.forEach(function(a){al.push(a.n);});});
     return h('button',{type:'button','class':'bz-tr bz-t10'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[
@@ -1359,7 +1367,7 @@ function deskTip(){
       h('span',{'class':'bz-c1'},[h('b',{},[x.title||'（還沒有標題）']),h('small',{},[x.hotel||'住宿未填'])]),
       h('span',{'class':'bz-c2'},[x.tip||'—']),
       h('span',{'class':'bz-c3'},al.length?al.map(function(n){return h('em',{},[ico(P_BULB,'currentColor',12),n]);}):['—']),
-      h('span',{'class':'bz-c4','aria-label':'花費 NT$ '+fmt(sp[i])},[h('u',{},[h('i',{style:'width:'+Math.round(sp[i]/mx*100)+'%;background:var(--'+(i===di?'accent':'ink')+')'})]),h('b',{},[fmt(sp[i])])])]);});
+      h('span',{'class':'bz-c4','aria-label':'花費 NT$ '+fmt(sp[i])},[h('u',{},[h('i',{style:'width:'+Math.round(sp[i]/mx*100)+'%;background:var(--'+(i===hl?'accent':'ink')+')'})]),h('b',{},[fmt(sp[i])])])]);});
   return dPage(dTop('今日提醒',dNum({n:d.md,sm:'週'+d.wd,c:daysLeft(),cd:1}),dDark('今天要注意',d.title||'（還沒有標題）',d.tip||'（還沒有提醒）',canEdit()?dkBtn('編輯',ed,'編輯這天'):null,' long'),
     [mt2([['DAY',String(di+1),' / 10'],['行程',String(cnt[di]),' 項']]),dayPills(null)]),[
     dPan('tip','10 天提醒總表','點一列切換日期',[h('div',{'class':'bz-tr bz-t10 bz-hd'},[h('span',{},['日期']),h('span',{},['重點／住宿']),h('span',{},['提醒']),h('span',{},['備選']),h('span',{},['花費 NT$'])])].concat(rows)),
@@ -1411,12 +1419,13 @@ function deskFx(){
   rin.addEventListener('input',function(){rateStr=rin.value;saveRate();calc();draw();});
   calc();draw();
   return dPage(dTop('匯率／記帳',num,h('div',{'class':'dk fxd bz-b2'},[h('div',{'class':'k'},['泰銖 → 台幣']),h('div',{'class':'r'},[h('label',{'class':'t'},[h('span',{},['฿']),thb]),res,h('label',{'class':'rt'},[h('span',{},['1 泰銖 =']),rin,h('span',{},['台幣'])])])]),
-    [sum,pills3([canEdit()?['新增一筆',function(){openForm(null);}]:null,['一鍵計算',function(){st.fxResult=true;render();}]])]),[
+    [sum,pills3([canEdit()?['新增一筆',function(){openForm(null);}]:null,['一鍵計算',function(){st.fxResult=true;render();}],['分析花費',function(){st.fxResult='ana';st.anaC=st.anaD=null;render();}]])]),[
     dPan('led','記帳明細','點日期看當天明細，點品項可以編輯',[h('div',{'class':'bz-tr bz-t6 bz-hd'},['日期／品項','分類','分攤','誰先付','付款方式'].map(function(x){return h('span',{},[x]);}).concat([h('span',{'class':'nr'},['泰銖']),h('span',{'class':'nr'},['台幣'])])),tb]),side],'bz-pfx');
 }
 
 /* 拆帳結果：每人一列對照 */
 function deskRes(){
+  if(st.fxResult==='ana')return deskAna();
   var S=settle(),n=S.tr.length,t=S.tr[0],back=function(){st.fxResult=false;render();};
   var cp=dkBtn('複製',function(){var tx=copyText(S),ok=function(){cp.textContent='已複製';setTimeout(function(){cp.textContent='複製';},1800);},fb=function(){var a=document.createElement('textarea');a.value=tx;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);};
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(ok,fb);return;}}catch(e){}fb();},'複製拆帳結果');
@@ -1446,7 +1455,7 @@ function tipPanel(){
   if(WIDE.matches)return deskTip();
   var d=DATA[st.day],c=chkCount(),N=48,on=c.total?Math.round(N*c.done/c.total):0,seg='2 '+(2*Math.PI*62/N-2).toFixed(3);
   var arr=[];for(var i=0;i<on;i++)arr.push(seg);var red=on?arr.join(' ').replace(/ [\d.]+$/,'')+' 400':'0 400';
-  var cnt=daySpend(),mx=Math.max.apply(null,cnt)||1;
+  var cnt=daySpend(),sum=cnt.reduce(function(a,b){return a+b;},0);
   var edit=function(){openDayEdit(st.day);};
   return h('div',{'class':'pg over'},[
     pgTop('今日提醒',[canEdit()?rb('編輯這天',P_EDIT,edit):null,rb('設定',P_SET,function(){document.getElementById('setBtn').click();})]),
@@ -1457,7 +1466,7 @@ function tipPanel(){
         h('div',{'class':'h'},[h('span',{},['確認事項']),h('span',{},[c.done+' / '+c.total])]),
         svg('<svg width="142" height="142" viewBox="0 0 142 142" aria-hidden="true"><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--line)" stroke-width="14" stroke-dasharray="'+seg+'"/><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--accent)" stroke-width="14" transform="rotate(-90 71 71)" stroke-dasharray="'+red+'"/><text x="71" y="56" text-anchor="middle" font-size="11" style="fill:var(--sub)">還剩</text><text x="71" y="80" text-anchor="middle" font-size="22" style="fill:var(--ink)" letter-spacing="-.03em">'+(c.total-c.done)+' 項</text><text x="71" y="98" text-anchor="middle" font-size="11" style="fill:var(--sub)">完成 '+pct(c.done,c.total)+'%</text></svg>')])]),
     h('div',{'class':'cardx cht'},[h('div',{'class':'h'},[h('span',{},['10 天花費']),h('b',{},[d.md+'　NT$ '+fmt(cnt[st.day])])]),
-      h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，花費 NT$ '+fmt(cnt[i]),'aria-current':i===st.day?'true':null,onclick:function(){go(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(cnt[i]/mx*100)+'%;background:var(--'+(i===st.day?'accent':'ink')+')'})]),h('small',{},[x.md.split('/')[1]])]);}))]),
+      dayBars(cnt,function(i){return pct(cnt[i],sum)+'%';},st.day,go)]),
     h('div',{'class':'cardx tip'},[h('div',{'class':'h'},[h('span',{},['提醒'])]),h('p',{},[d.tip||'（還沒有提醒）'])]),
     h('div',{'class':'cardx tip'},[h('div',{'class':'h'},[h('span',{},['未查證'])]),h('p',{'class':'sm2'},['店家營業時間與是否需預約沒有逐一查證，出發前再用地圖確認。'])]),
     dayPills(canEdit()?['編輯這天',edit]:null)]);
@@ -1512,12 +1521,13 @@ function fxPanel(){
   var sec=secT('每日花費');sec.appendChild(cap);
   return h('div',{'class':'pg data'},[pgTop('匯率／記帳'),top,
     h('div',{'class':'dk fxd'},[h('div',{'class':'k'},['泰銖 → 台幣']),h('div',{'class':'r'},[h('label',{'class':'t'},[h('span',{},['฿']),thb]),res]),h('label',{'class':'rt'},[h('span',{},['1 泰銖 =']),rin,h('span',{},['台幣'])])]),
-    pills3([canEdit()?['新增一筆',function(){openForm(null);}]:null,['一鍵計算',function(){st.fxResult=true;render();toTop();}]]),mid,sec,led,cts]);
+    pills3([canEdit()?['新增一筆',function(){openForm(null);}]:null,['一鍵計算',function(){st.fxResult=true;render();toTop();}],['分析花費',function(){st.fxResult='ana';st.anaC=st.anaD=null;render();toTop();}]]),mid,sec,led,cts]);
 }
 
 /* ---------- 拆帳結果（數據型） ---------- */
 function resPanel(){
   if(WIDE.matches)return deskRes();
+  if(st.fxResult==='ana')return anaPanel();
   var S=settle(),n=S.tr.length,t=S.tr[0],back=function(){st.fxResult=false;render();toTop();};
   var cp=dkBtn('複製',function(){
     var txt=copyText(S),ok=function(){cp.textContent='已複製';setTimeout(function(){cp.textContent='複製';},1800);};
@@ -1887,6 +1897,103 @@ function exCats(){
 function catCard(){
   var C=exCats();
   return h('div',{'class':'cardx lst nb xct'},C.L.map(function(x){return h('div',{},[h('div',{'class':'r1'},[h('span',{},[x.n]),h('b',{},['NT$ '+fmt(x.v)]),h('small',{},[pct(x.v,C.T)+'%'])]),h('i',{},[h('u',{style:'width:'+Math.max(pct(x.v,C.T),1)+'%'})])]);}));
+}
+/* ---------- 分析花費：分類圓形進度、每日長條、「其他」歸類、輸出 Excel ---------- */
+var ACATS=CATS.slice(1).concat([['cafe','咖啡甜點'],['shop','購物'],['tix','門票體驗'],['ride','車票船票'],['stay','住宿'],['etc','其他']]);
+function acN(id){for(var i=0;i<ACATS.length;i++)if(ACATS[i][0]===id)return ACATS[i][1];return '其他';}
+var AC_KW=[
+ ['food',/船麵|早餐|早午餐|午餐|晚餐|宵夜|美食|火鍋|海鮮|燒烤|熱炒|雞湯|外送|grab ?food|小吃|餐酒|居酒屋|baan ying|baan somtum|madam saranair|nara|kub ?kao|mariga|pupen|iode|le du|wanakarm|at isan|pad ?thai|more ?soup|phed mark|ysd|featherstone|林老五|榮隆|kao piak|wattana/i],
+ ['cvs',/7-?11|7-?eleven|seven|全家|family ?mart|lotus|big ?c|便利|超商|超市|tops|礦泉水|^水$/i],
+ ['ride',/bts|mrt|捷運|地鐵|船|車票|機票|接駁|巴士|bus|ferry|boat|加值|rabbit/i],
+ ['taxi',/計程車|taxi|grab|bolt|叫車|嘟嘟|tuk|包車|接送|機場來回/i],
+ ['spa',/按摩|spa\b|massage|relax|health land|makkha|aurasol|精油|腳底/i],
+ ['cafe',/咖啡|cafe|café|coffee|甜點|冰淇淋|冰|蛋糕|麵包|可頌|飲料|奶茶|泰奶|果汁|椰子|starbucks|星巴克|harudot|kaizen|cone number|tealily|keen house|local boys|lost in|eich|f\.i\.x|moon whale|shaloba/i],
+ ['stay',/飯店|酒店|住宿|旅館|民宿|hotel|resort|villa|房費|押金|加床/i],
+ ['tix',/門票|票|入場|樂園|水上|摩托艇|卡丁|kart|騎馬|展|體驗|泰拳|muay|dib|bit\.studio|真理寺|鄭王廟|博物館|ticket|浮潛/i],
+ ['shop',/購物|買|伴手禮|紀念|衣服|上衣|褲|裙|鞋|帽|包包|背包|香氛|香水|藥妝|藥局|boots|watson|市集|夜市|iconsiam|siam|central|terminal|copenn|saan/i],
+ ['food',/餐|飯|麵|粥|湯|吃|酒|bar\b|restaurant|雞|豬|牛|蝦|蟹|魚|菜/i]];
+function acGuess(t){for(var i=0;i<AC_KW.length;i++)if(AC_KW[i][1].test(t||''))return AC_KW[i][0];return 'etc';}
+/* 記帳時有選分類就用選的；選「其他」的依品項名稱歸類，手動改過（e.ac）優先 */
+function acOf(e){var c=catId(e.cat);if(c!=='etc')return c;return ACATS.some(function(x){return x[0]===e.ac;})?e.ac:acGuess(e.t);}
+function anaData(){
+  var T=0,o={},n={};more.ledger.forEach(function(e){var k=acOf(e),v=toTwd(e);T+=v;o[k]=(o[k]||0)+v;n[k]=(n[k]||0)+1;});
+  return {T:T,L:Object.keys(o).map(function(k){return {id:k,n:acN(k),v:o[k],c:n[k]};}).sort(function(a,b){return a.id==='etc'?1:b.id==='etc'?-1:b.v-a.v;}),etc:more.ledger.filter(function(e){return catId(e.cat)==='etc';}),D:daySpend()};
+}
+function todayI(){var k=msDay(Date.now());return DATA.findIndex(function(d){return d.iso===k;});}
+/* 每日長條：今天用重點色，其他黑色；不在旅程期間時，選到的那天用重點色 */
+function dayBars(v,lab,sel,tap){
+  var mx=Math.max.apply(null,v)||1,t=todayI(),hl=t>=0?t:sel;
+  return h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，花費 NT$ '+fmt(v[i]),'aria-current':i===sel?'true':null,onclick:function(){tap(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(v[i]/mx*100)+'%;background:var(--'+(i===hl?'accent':'ink')+')'})]),h('small',{},[lab(i)])]);}));
+}
+function ring(p,a,b,c){
+  var N=48,on=p>0?Math.max(1,Math.round(N*p/100)):0,sg='2 '+(2*Math.PI*62/N-2).toFixed(3),r=[];for(var i=0;i<on;i++)r.push(sg);
+  var red=on?r.join(' ').replace(/ [\d.]+$/,'')+' 400':'0 400',el=svg('<svg width="190" height="190" viewBox="0 0 142 142" aria-hidden="true"><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--line)" stroke-width="14" stroke-dasharray="'+sg+'"/><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--accent)" stroke-width="14" transform="rotate(-90 71 71)" stroke-dasharray="'+red+'"/><text x="71" y="52" text-anchor="middle" font-size="9.5" style="fill:var(--sub)"></text><text x="71" y="80" text-anchor="middle" font-size="27" style="fill:var(--ink)" letter-spacing="-.03em"></text><text x="71" y="96" text-anchor="middle" font-size="9.5" style="fill:var(--sub)"></text></svg>'),s=(el.matches&&el.matches('svg'))?el:el.querySelector('svg'),t=s.querySelectorAll('text');
+  t[0].textContent=a;t[1].textContent=b;t[2].textContent=c;return el;
+}
+function anaParts(){
+  var A=anaData(),sel=A.L.filter(function(x){return x.id===st.anaC;})[0]||A.L[0],dv=A.D.reduce(function(a,b){return a+b;},0),dn=A.D.filter(function(x){return x>0;}).length,di=st.anaD==null?Math.max(todayI(),0):st.anaD;
+  var cat=h('div',{'class':'cardx ana'},sel?[h('div',{'class':'rg'},[ring(pct(sel.v,A.T),sel.n,pct(sel.v,A.T)+'%','NT$ '+fmt(sel.v))]),h('div',{'class':'al'},A.L.map(function(x){var on=x===sel;return h('button',{type:'button','class':on?'on':'','aria-pressed':String(on),onclick:function(){st.anaC=x.id;render();}},[h('i'),h('span',{},[x.n,h('small',{},[x.c+' 筆'])]),h('b',{},['NT$ '+fmt(x.v)]),h('em',{},[pct(x.v,A.T)+'%'])]);}))]:[h('div',{'class':'empty'},['還沒有記帳'])]);
+  var bar=h('div',{'class':'cardx cht'},[h('div',{'class':'h'},[h('span',{},['每天花多少']),h('b',{},[DATA[di].md+'　NT$ '+fmt(A.D[di])])]),dayBars(A.D,function(i){return DATA[i].md.split('/')[1];},di,function(i){st.anaD=i;render();})]);
+  var etc=h('div',{'class':'cardx lst nb aetc'},A.etc.length?A.etc.map(function(e){
+    var s=h('select',{'aria-label':e.t+' 的分類',disabled:canEdit()?null:'disabled'},ACATS.map(function(c){var o=h('option',{value:c[0]},[c[1]]);if(c[0]===acOf(e))o.selected=true;return o;}));
+    s.addEventListener('change',function(){var x=byId(more.ledger,e.id);if(x){x.ac=s.value;saveMore();}render();});
+    return h('div',{},[h('div',{'class':'l'},[h('b',{},[e.t]),h('small',{},[exDayN(exDay(e))+'・NT$ '+fmt(toTwd(e))])]),h('label',{'class':'kpd'},[s,ico('<path d="M6 9l6 6 6-6"/>','var(--sub)',14)])]);
+  }):[h('div',{'class':'empty'},['沒有選「其他」的花費'])]);
+  return {A:A,cat:cat,bar:bar,etc:etc,avg:dn?dv/dn:0,dn:dn};
+}
+function anaBack(){st.fxResult=false;render();toTop();}
+function anaPanel(){
+  var P=anaParts(),A=P.A;
+  return h('div',{'class':'pg data'},[pgTop('分析花費',[rb('返回記帳',P_BACK,anaBack)]),
+    pgNum({d:'總花費・'+more.ledger.length+' 筆',u:'NT$',n:fmt(A.T),c:P.dn?'一天平均 NT$ '+fmt(P.avg):'還沒有花費',s:'≈ ฿ '+fmt(A.T/rate())}),
+    pills3([['輸出 Excel',exportXlsx,!more.ledger.length],['返回記帳',anaBack]]),
+    secT('分類占比','點分類看比例'),P.cat,P.bar,secT('「其他」幫你歸類','不對可以直接改'),P.etc]);
+}
+function deskAna(){
+  var P=anaParts(),A=P.A;
+  return dPage(dTop('分析花費',dNum({u:'NT$',n:fmt(A.T),c:'共 '+more.ledger.length+' 筆'}),dDark('一天平均','NT$ '+fmt(P.avg),'有花費的 '+P.dn+' 天　≈ ฿ '+fmt(A.T/rate())+'（匯率 '+rate()+'）',null),[h('span'),pills3([['輸出 Excel',exportXlsx,!more.ledger.length],['返回記帳',anaBack]])]),
+    [h('div',{'class':'bz-side'},[P.cat,P.bar]),dPan('ana','「其他」幫你歸類','不對可以直接改',[P.etc])],'bz-pana');
+}
+/* ---- Excel：直接在瀏覽器產生 .xlsx（zip 不壓縮），不用外部程式 ---- */
+function crc32(b){var T=crc32.T;if(!T){T=crc32.T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}}var r=-1;for(var i=0;i<b.length;i++)r=T[(r^b[i])&255]^(r>>>8);return (r^-1)>>>0;}
+function zipStore(files){
+  var te=new TextEncoder(),out=[],cen=[],off=0,u=function(v,n){var a=[];for(var i=0;i<n;i++)a.push((v/Math.pow(256,i))&255);return a;};
+  files.forEach(function(f){var n=te.encode(f[0]),d=te.encode(f[1]),c=crc32(d),m=[].concat(u(20,2),u(0x800,2),u(0,2),u(0,2),u(0x21,2),u(c,4),u(d.length,4),u(d.length,4),u(n.length,2),u(0,2));
+    var l=new Uint8Array([80,75,3,4].concat(m));out.push(l,n,d);cen.push(new Uint8Array([80,75,1,2].concat(u(20,2),m,u(0,2),u(0,2),u(0,2),u(0,4),u(off,4))),n);off+=l.length+n.length+d.length;});
+  var cs=cen.reduce(function(a,x){return a+x.length;},0);
+  return out.concat(cen,[new Uint8Array([80,75,5,6].concat(u(0,4),u(files.length,2),u(files.length,2),u(cs,4),u(off,4),u(0,2)))]);
+}
+function xlsxBlob(sheets){
+  var X=function(s){return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/g,function(c,i,a){return /[\ud800-\udbff]/.test(c)&&/[\udc00-\udfff]/.test(a[i+1]||'')||/[\udc00-\udfff]/.test(c)&&/[\ud800-\udbff]/.test(a[i-1]||'')?c:'';}).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');},col=function(i){return String.fromCharCode(65+i);};
+  /* 儲存格：文字；數字；{v,f,s}（f＝公式，s＝樣式：1 標題 2 整數 3 百分比 4 日期 5 粗體 6 粗體整數 7 匯率） */
+  var cell=function(c,ci,ri){if(c==null||c==='')return '';var r=' r="'+col(ci)+(ri+1)+'"',o=typeof c==='object'?c:{v:c},s=o.s!=null?o.s:typeof o.v==='number'?2:0;
+    return typeof o.v==='number'?'<c'+r+' s="'+s+'">'+(o.f?'<f>'+X(o.f)+'</f>':'')+'<v>'+o.v+'</v></c>':'<c'+r+' s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(o.v)+'</t></is></c>';};
+  var ns='http://schemas.openxmlformats.org/',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',F=[
+   ['[Content_Types].xml',hd+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map(function(x,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';}).join('')+'</Types>'],
+   ['_rels/.rels',hd+'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+   ['xl/workbook.xml',hd+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+sheets.map(function(x,i){return '<sheet name="'+X(x.n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';}).join('')+'</sheets></workbook>'],
+   ['xl/_rels/workbook.xml.rels',hd+'<Relationships xmlns="'+ns+'package/2006/relationships">'+sheets.map(function(x,i){return '<Relationship Id="rId'+(i+1)+'" Type="'+ns+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';}).join('')+'<Relationship Id="rId99" Type="'+ns+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+   ['xl/styles.xml',hd+'<styleSheet xmlns="'+ns+'spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="m/d"/><numFmt numFmtId="165" formatCode="0.0###"/></numFmts><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8E8DC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'+[[0,0,0],[0,1,2],[3,0,0],[10,0,0],[164,0,0],[0,1,0],[3,1,0],[165,0,0]].map(function(a){return '<xf numFmtId="'+a[0]+'" fontId="'+a[1]+'" fillId="'+a[2]+'" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>';}).join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']];
+  sheets.forEach(function(x,i){F.push(['xl/worksheets/sheet'+(i+1)+'.xml',hd+'<worksheet xmlns="'+ns+'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"'+(i?'':' tabSelected="1"')+'><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+x.w.map(function(w,k){return '<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+w+'" customWidth="1"/>';}).join('')+'</cols><sheetData>'+x.r.map(function(r,ri){return '<row r="'+(ri+1)+'">'+r.map(function(c,ci){return cell(!ri?{v:c,s:1}:c,ci,ri);}).join('')+'</row>';}).join('')+'</sheetData></worksheet>']);});
+  return new Blob(zipStore(F),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsxSheets(){
+  var ds=exDays(),L=more.ledger.slice().sort(function(a,b){return ds.indexOf(exDay(a))-ds.indexOf(exDay(b))||(a.o||0)-(b.o||0);}),A=anaData(),S=settle(),n=L.length+1,r2=function(v){return Math.round(v*100)/100;},
+    dt=function(k){return /^\d/.test(k)?{v:Math.round(Date.parse(k+'T00:00:00Z')/864e5)+25569,s:4}:exDayN(k);},T=r2(A.T);
+  var rows=[['日期','星期','品項','分類','記帳時選的分類','台幣','泰銖','原始金額','幣別','分攤','誰先付','付款方式']].concat(L.map(function(e){var k=exDay(e),d=DATA.find(function(x){return x.iso===k;}),m=byId(more.methods,e.pm);
+    return [dt(k),d?d.wd:'',e.t,acN(acOf(e)),catN(e.cat),r2(toTwd(e)),r2(toThb(e)),{v:+e.amt,s:2},e.cur==='THB'?'泰銖':'台幣',splitLabel(e),pName(hasP(e.by)?e.by:more.people[0].id),m?m.n:''];}));
+  rows.push([{v:'合計',s:5},'','','','',{v:T,f:'SUM(F2:F'+n+')',s:6},{v:r2(A.T/rate()),f:'SUM(G2:G'+n+')',s:6}]);
+  var R="'明細'!",cs=[['分類','筆數','台幣','泰銖','占比']].concat(A.L.map(function(x,i){var c='A'+(i+2);return [x.n,{v:x.c,f:'COUNTIF('+R+'D$2:D$'+n+','+c+')'},{v:r2(x.v),f:'SUMIF('+R+'D$2:D$'+n+','+c+','+R+'F$2:F$'+n+')'},{v:r2(x.v/rate()),f:'SUMIF('+R+'D$2:D$'+n+','+c+','+R+'G$2:G$'+n+')'},{v:A.T?x.v/A.T:0,f:'IF('+R+'F$'+(n+1)+'=0,0,C'+(i+2)+'/'+R+'F$'+(n+1)+')',s:3}];}));
+  var G=exGroups().reverse(),dy=[['日期','筆數','台幣','泰銖','占比']].concat(G.map(function(g,i){var c='A'+(i+2);return [dt(g.k),{v:g.L.length,f:'COUNTIF('+R+'A$2:A$'+n+','+c+')'},{v:r2(g.v),f:'SUMIF('+R+'A$2:A$'+n+','+c+','+R+'F$2:F$'+n+')'},{v:r2(g.v/rate()),f:'SUMIF('+R+'A$2:A$'+n+','+c+','+R+'G$2:G$'+n+')'},{v:A.T?g.v/A.T:0,f:'IF('+R+'F$'+(n+1)+'=0,0,C'+(i+2)+'/'+R+'F$'+(n+1)+')',s:3}];}));
+  var sp=[['拆帳','先付（台幣）','應分攤（台幣）','差額（台幣）']].concat(S.ids.map(function(i,k){return [pName(i),r2(S.paid[i]),r2(S.share[i]),{v:r2(S.paid[i]-S.share[i]),f:'B'+(k+2)+'-C'+(k+2)}];}),[[]],S.tr.length?S.tr.map(function(t){return [pName(t.f)+' 給 '+pName(t.t),r2(t.v)];}):[['打平，不需轉帳']],[['匯率（1 泰銖＝台幣）',{v:rate(),s:7}]]);
+  return [{n:'明細',w:[10,7,28,12,15,12,12,12,8,18,12,14],r:rows},{n:'分類統計',w:[14,8,12,12,10],r:cs},{n:'每日統計',w:[12,8,12,12,10],r:dy},{n:'拆帳',w:[24,15,16,15],r:sp}];
+}
+function exportXlsx(){
+  if(!more.ledger.length)return;
+  var nm='泰國旅程花費.xlsx',b;try{b=xlsxBlob(xlsxSheets());}catch(e){alert('Excel 沒有產生，請截圖給 Claude：'+(e&&e.message));return;}
+  var dl=function(){var u=URL.createObjectURL(b),a=h('a',{href:u,download:nm});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);};
+  var f=null;try{f=new File([b],nm,{type:b.type});}catch(e){}
+  if(f&&!WIDE.matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')dl();});else dl();
 }
 /* ---------- 一天可以有兩條路線，切換時待定行程共用 ----------
    d.routes=[{name,sub,title,tip,groups}]，d.ri＝現在用哪一條；用中的那條內容在 d.groups，routes 裡只留名字 */
@@ -2409,7 +2516,7 @@ function renderForm(){
     var v=parseFloat(f.amt);if(!(v>0)){amt.classList.add('bad');return;}
     var all=f.parts.length>=ppl.length&&ppl.every(function(p){return f.parts.indexOf(p.id)>=0;});
     var e={id:f.id||uid('e'),t:(f.t||'').trim()||'未命名',amt:v,cur:f.cur,pm:f.pm,by:f.by,sp:f.sp,parts:(f.sp==='s'&&!all)?f.parts.slice():null,d:f.d,cat:catId(f.cat)};
-    var was=f.id&&byId(more.ledger,f.id);if(was&&was.o!=null)e.o=was.o;st.fxOpen={};st.fxOpen[f.d]=true;
+    var was=f.id&&byId(more.ledger,f.id);if(was&&was.o!=null)e.o=was.o;if(was&&was.ac&&e.cat==='etc'&&was.t===e.t)e.ac=was.ac;st.fxOpen={};st.fxOpen[f.d]=true;
     if(f.id){more.ledger=more.ledger.map(function(x){return x.id===f.id?e:x;});}else more.ledger.push(e);
     saveMore();closeSheet2();render();}},['儲存']));
   box.appendChild(h('div',{'class':'btnrow'},btns));
@@ -2932,7 +3039,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.9.1';
+var PAGE_VER='v5.10';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
