@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798349892">
+<meta name="app-build" content="1798350451">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -775,6 +775,7 @@ button{-webkit-tap-highlight-color:transparent}
 .kpd{position:relative;flex:none;height:39px;display:flex;align-items:center}.kpd select{height:100%;padding:0 30px 0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;letter-spacing:-.03em;-webkit-appearance:none;appearance:none;outline:0;cursor:pointer}.kpd select:focus{border-color:var(--ink)}.kpd svg{position:absolute;right:11px;pointer-events:none}
 @media (max-height:620px){.kpd{height:36px}}
 @media (prefers-reduced-motion:reduce){.ldh svg,.bz-day svg{transition:none}}
+.kpday{display:flex;justify-content:center}.kpday .kpd select{font-size:16px;font-weight:600}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
   .app,.app.fxm{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
@@ -1350,7 +1351,7 @@ function dPage(top,low,cls){return h('div',{'class':'pg data bz-bdp '+cls},[top,
 
 /* 今日提醒：10 天總表 */
 function deskTip(){
-  var di=st.day,d=DATA[di],c=chkCount(),ed=function(){openDayEdit(st.day);},cnt=DATA.map(function(x){return x.groups.reduce(function(a,g){return a+g.items.length;},0);}),mx=Math.max.apply(null,cnt)||1;
+  var di=st.day,d=DATA[di],c=chkCount(),ed=function(){openDayEdit(st.day);},cnt=DATA.map(function(x){return x.groups.reduce(function(a,g){return a+g.items.length;},0);}),sp=daySpend(),mx=Math.max.apply(null,sp)||1;
   var N=48,on=c.total?Math.round(N*c.done/c.total):0,sg='2 '+(2*Math.PI*62/N-2).toFixed(3),ar=[];for(var i=0;i<on;i++)ar.push(sg);var red=on?ar.join(' ').replace(/ [\d.]+$/,'')+' 400':'0 400';
   var rows=DATA.map(function(x,i){var al=[];x.groups.forEach(function(g){g.alts.forEach(function(a){al.push(a.n);});});
     return h('button',{type:'button','class':'bz-tr bz-t10'+(i===di?' sel':''),'aria-pressed':String(i===di),onclick:function(){st.day=i;render();}},[
@@ -1358,10 +1359,10 @@ function deskTip(){
       h('span',{'class':'bz-c1'},[h('b',{},[x.title||'（還沒有標題）']),h('small',{},[x.hotel||'住宿未填'])]),
       h('span',{'class':'bz-c2'},[x.tip||'—']),
       h('span',{'class':'bz-c3'},al.length?al.map(function(n){return h('em',{},[ico(P_BULB,'currentColor',12),n]);}):['—']),
-      h('span',{'class':'bz-c4','aria-label':cnt[i]+' 項行程'},[h('u',{},[h('i',{style:'width:'+Math.round(cnt[i]/mx*100)+'%;background:var(--'+(i===di?'accent':'ink')+')'})]),h('b',{},[String(cnt[i])])])]);});
+      h('span',{'class':'bz-c4','aria-label':'花費 NT$ '+fmt(sp[i])},[h('u',{},[h('i',{style:'width:'+Math.round(sp[i]/mx*100)+'%;background:var(--'+(i===di?'accent':'ink')+')'})]),h('b',{},[fmt(sp[i])])])]);});
   return dPage(dTop('今日提醒',dNum({n:d.md,sm:'週'+d.wd,c:daysLeft(),cd:1}),dDark('今天要注意',d.title||'（還沒有標題）',d.tip||'（還沒有提醒）',canEdit()?dkBtn('編輯',ed,'編輯這天'):null,' long'),
     [mt2([['DAY',String(di+1),' / 10'],['行程',String(cnt[di]),' 項']]),dayPills(null)]),[
-    dPan('tip','10 天提醒總表','點一列切換日期',[h('div',{'class':'bz-tr bz-t10 bz-hd'},[h('span',{},['日期']),h('span',{},['重點／住宿']),h('span',{},['提醒']),h('span',{},['備選']),h('span',{},['行程數'])])].concat(rows)),
+    dPan('tip','10 天提醒總表','點一列切換日期',[h('div',{'class':'bz-tr bz-t10 bz-hd'},[h('span',{},['日期']),h('span',{},['重點／住宿']),h('span',{},['提醒']),h('span',{},['備選']),h('span',{},['花費 NT$'])])].concat(rows)),
     h('div',{'class':'bz-side'},[
       h('div',{'class':'dkc'},[h('div',{'class':'h'},[h('span',{},['住宿']),h('span',{},[d.md])]),h('div',{'class':'hn'},[d.hotel||'（未填寫）']),h('a',{'class':'ft',href:maplink(d.hotel),target:'_blank',rel:'noopener','aria-label':'在 Google 地圖開啟 '+d.hotel},[h('span',{},['在地圖開啟']),ico(P_PIN,'currentColor',18)])]),
       h('button',{type:'button','class':'cardx prg','aria-label':'確認事項已完成 '+c.done+' / '+c.total+'，前往確認事項',onclick:function(){st.tab='chk';render();}},[h('div',{'class':'h'},[h('span',{},['確認事項']),h('span',{},[c.done+' / '+c.total])]),
@@ -1398,7 +1399,7 @@ function deskFx(){
     exGroups().forEach(function(g){var op=exIsOpen(g.k);
       tb.appendChild(h('button',{type:'button','class':'bz-tr bz-t6 bz-day'+(op?' op':''),'aria-expanded':String(op),onclick:function(){exTap(g.k,draw);}},[h('span',{'class':'bz-c0'},[ico('<path d="M6 9l6 6 6-6"/>','var(--sub)',16),h('b',{},[g.n])]),h('span',{},[g.L.length+' 筆']),h('span'),h('span'),h('span'),h('span',{'class':'nr'},['฿ '+fmt(g.v/rate())]),h('span',{'class':'nr mn'},['NT$ '+fmt(g.v)])]));
       if(op)g.L.forEach(function(e){var m=byId(more.methods,e.pm),by=hasP(e.by)?e.by:more.people[0].id,col=e.sp==='s'?SHARED_COLOR:pColor(hasP(e.sp)?e.sp:more.people[0].id);
-      tb.appendChild(h('button',{type:'button','class':'bz-tr bz-t6 in','aria-label':'編輯 '+e.t,onclick:function(){if(canEdit())openForm(e.id);}},[h('span',{'class':'bz-c0'},[h('i',{style:'background:'+col}),h('b',{},[e.t])]),h('span',{},[catN(e.cat)||'—']),h('span',{},[splitLabel(e)]),h('span',{},[pName(by)]),h('span',{},[m?m.n:'—']),h('span',{'class':'nr'+(e.cur==='THB'?' mn':'')},['฿ '+fmt(e.cur==='THB'?e.amt:toThb(e))]),h('span',{'class':'nr'+(e.cur==='THB'?'':' mn')},['NT$ '+fmt(e.cur==='THB'?toTwd(e):e.amt)])]));});
+      tb.appendChild(h('button',{type:'button','class':'bz-tr bz-t6 in','aria-label':'編輯 '+e.t,onclick:function(){if(canEdit())openForm(e.id);}},[h('span',{'class':'bz-c0'},[h('i',{style:'background:'+col}),h('b',{},[e.t])]),h('span',{},[catN(e.cat)]),h('span',{},[splitLabel(e)]),h('span',{},[pName(by)]),h('span',{},[m?m.n:'—']),h('span',{'class':'nr'+(e.cur==='THB'?' mn':'')},['฿ '+fmt(e.cur==='THB'?e.amt:toThb(e))]),h('span',{'class':'nr'+(e.cur==='THB'?'':' mn')},['NT$ '+fmt(e.cur==='THB'?toTwd(e):e.amt)])]));});
     });
     if(!more.ledger.length)tb.appendChild(h('div',{'class':'empty'},['還沒有記帳']));
     else tb.appendChild(h('div',{'class':'bz-tr bz-t6 bz-sum'},[h('span',{},['合計']),h('span'),h('span'),h('span'),h('span'),h('span',{'class':'nr'},['฿ '+fmt(S.total/rate())]),h('span',{'class':'nr'},['NT$ '+fmt(S.total)])]));
@@ -1445,7 +1446,7 @@ function tipPanel(){
   if(WIDE.matches)return deskTip();
   var d=DATA[st.day],c=chkCount(),N=48,on=c.total?Math.round(N*c.done/c.total):0,seg='2 '+(2*Math.PI*62/N-2).toFixed(3);
   var arr=[];for(var i=0;i<on;i++)arr.push(seg);var red=on?arr.join(' ').replace(/ [\d.]+$/,'')+' 400':'0 400';
-  var cnt=DATA.map(function(x){return x.groups.reduce(function(a,g){return a+g.items.length;},0);}),mx=Math.max.apply(null,cnt)||1;
+  var cnt=daySpend(),mx=Math.max.apply(null,cnt)||1;
   var edit=function(){openDayEdit(st.day);};
   return h('div',{'class':'pg over'},[
     pgTop('今日提醒',[canEdit()?rb('編輯這天',P_EDIT,edit):null,rb('設定',P_SET,function(){document.getElementById('setBtn').click();})]),
@@ -1455,8 +1456,8 @@ function tipPanel(){
       h('button',{type:'button','class':'cardx prg','aria-label':'確認事項已完成 '+c.done+' / '+c.total+'，前往確認事項',onclick:function(){st.tab='chk';render();toTop();}},[
         h('div',{'class':'h'},[h('span',{},['確認事項']),h('span',{},[c.done+' / '+c.total])]),
         svg('<svg width="142" height="142" viewBox="0 0 142 142" aria-hidden="true"><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--line)" stroke-width="14" stroke-dasharray="'+seg+'"/><circle cx="71" cy="71" r="62" fill="none" style="stroke:var(--accent)" stroke-width="14" transform="rotate(-90 71 71)" stroke-dasharray="'+red+'"/><text x="71" y="56" text-anchor="middle" font-size="11" style="fill:var(--sub)">還剩</text><text x="71" y="80" text-anchor="middle" font-size="22" style="fill:var(--ink)" letter-spacing="-.03em">'+(c.total-c.done)+' 項</text><text x="71" y="98" text-anchor="middle" font-size="11" style="fill:var(--sub)">完成 '+pct(c.done,c.total)+'%</text></svg>')])]),
-    h('div',{'class':'cardx cht'},[h('div',{'class':'h'},[h('span',{},['10 天行程數']),h('b',{},[d.md+'　'+cnt[st.day]+' 項'])]),
-      h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，'+cnt[i]+' 項行程','aria-current':i===st.day?'true':null,onclick:function(){go(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(cnt[i]/mx*100)+'%;background:var(--'+(i===st.day?'accent':'ink')+')'})]),h('small',{},[x.md.split('/')[1]])]);}))]),
+    h('div',{'class':'cardx cht'},[h('div',{'class':'h'},[h('span',{},['10 天花費']),h('b',{},[d.md+'　NT$ '+fmt(cnt[st.day])])]),
+      h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，花費 NT$ '+fmt(cnt[i]),'aria-current':i===st.day?'true':null,onclick:function(){go(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(cnt[i]/mx*100)+'%;background:var(--'+(i===st.day?'accent':'ink')+')'})]),h('small',{},[x.md.split('/')[1]])]);}))]),
     h('div',{'class':'cardx tip'},[h('div',{'class':'h'},[h('span',{},['提醒'])]),h('p',{},[d.tip||'（還沒有提醒）'])]),
     h('div',{'class':'cardx tip'},[h('div',{'class':'h'},[h('span',{},['未查證'])]),h('p',{'class':'sm2'},['店家營業時間與是否需預約沒有逐一查證，出發前再用地圖確認。'])]),
     dayPills(canEdit()?['編輯這天',edit]:null)]);
@@ -1498,7 +1499,7 @@ function fxPanel(){
       if(op)g.L.forEach(function(e){
       var m=byId(more.methods,e.pm),by=hasP(e.by)?e.by:more.people[0].id,color=e.sp==='s'?SHARED_COLOR:pColor(hasP(e.sp)?e.sp:more.people[0].id);
       var main=e.cur==='THB'?'฿ '+fmt(e.amt):'NT$ '+fmt(e.amt),other=e.cur==='THB'?'≈ NT$ '+fmt(toTwd(e)):'≈ ฿ '+fmt(toThb(e));
-      led.appendChild(h('button',{type:'button','class':'led in','aria-label':'編輯 '+e.t,onclick:function(){if(canEdit())openForm(e.id);}},[h('div',{'class':'bar',style:'background:'+color}),h('div',{'class':'l'},[h('div',{'class':'t1'},[e.t]),h('div',{'class':'t2'},[(catN(e.cat)?catN(e.cat)+'・':'')+splitLabel(e)+'・'+pName(by)+'先付'+(m?'・'+m.n:'')])]),h('div',{'class':'r'},[h('div',{'class':'t1'},[main]),h('div',{'class':'t2'},[other])])]));
+      led.appendChild(h('button',{type:'button','class':'led in','aria-label':'編輯 '+e.t,onclick:function(){if(canEdit())openForm(e.id);}},[h('div',{'class':'bar',style:'background:'+color}),h('div',{'class':'l'},[h('div',{'class':'t1'},[e.t]),h('div',{'class':'t2'},[(catId(e.cat)==='etc'?'':catN(e.cat)+'・')+splitLabel(e)+'・'+pName(by)+'先付'+(m?'・'+m.n:'')])]),h('div',{'class':'r'},[h('div',{'class':'t1'},[main]),h('div',{'class':'t2'},[other])])]));
     });
     });
     if(!more.ledger.length)led.appendChild(h('div',{'class':'empty'},['還沒有記帳']));
@@ -1863,11 +1864,12 @@ async function runLunch(){
   }catch(e){alert('午餐對調沒有完成，請截圖給 Claude：'+(e&&(e.code||e.message)));}
 }
 /* ---------- 記帳：日期、分類、單日小計 ----------
-   e.d＝日期（'pre' 出發前、iso、'post' 回國後），e.cat＝分類 id。舊的紀錄沒有 d，用記下的時間推算（泰國時間）；沒有 cat 就是未分類 */
-var CATS=[['food','餐廳'],['cvs','便利商店'],['taxi','計程車'],['cafe','咖啡甜點'],['shop','購物'],['spa','按摩'],['tix','門票'],['ride','車票船票'],['stay','住宿'],['etc','其他']];
-var CAT_KW=[['cvs',/7-?11|7-?eleven|seven|全家|family ?mart|lotus|big ?c|便利|超商|超市/i],['taxi',/計程車|taxi|grab|bolt|叫車|嘟嘟|tuk/i],['ride',/bts|mrt|捷運|地鐵|船|車票|接駁|巴士|加值/i],['spa',/按摩|spa|massage|relax|health land|makkha|aurasol/i],['stay',/飯店|酒店|住宿|旅館|hotel|房費|押金/i],['tix',/門票|票|入場|樂園|卡丁|騎馬|展|ticket/i],['cafe',/咖啡|cafe|coffee|甜點|冰|蛋糕|飲料|奶茶|果汁|椰子/i],['shop',/購物|伴手禮|衣|褲|鞋|包|香氛|藥妝|市集|紀念/i],['food',/早餐|午餐|晚餐|宵夜|餐|飯|麵|粥|火鍋|海鮮|燒烤|雞湯|小吃|吃/i]];
-function catN(id){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===id)return CATS[i][1];return '';}
-function catGuess(t){for(var i=0;i<CAT_KW.length;i++)if(CAT_KW[i][1].test(t||''))return CAT_KW[i][0];return null;}
+   e.d＝日期（'pre' 出發前、iso、'post' 回國後），e.cat＝分類 id。舊的紀錄沒有 d，用記下的時間推算（泰國時間）；沒有 cat 就是其他 */
+var CATS=[['etc','其他'],['cvs','便利商店'],['food','餐廳'],['taxi','計程車'],['spa','按摩']];
+function catId(id){return CATS.some(function(c){return c[0]===id;})?id:'etc';}
+function catN(id){id=catId(id);return CATS.filter(function(c){return c[0]===id;})[0][1];}
+/* 旅程每天的花費（台幣） */
+function daySpend(){return DATA.map(function(d){return more.ledger.reduce(function(a,e){return a+(exDay(e)===d.iso?toTwd(e):0);},0);});}
 function msDay(ms){var s=new Date(ms+7*36e5).toISOString().slice(0,10);return s<DATA[0].iso?'pre':s>DATA[DATA.length-1].iso?'post':s;}
 function exDays(){return ['pre'].concat(DATA.map(function(d){return d.iso;}),['post']);}
 function exDay(e){return exDays().indexOf(e.d)>=0?e.d:msDay(e.o>1e12?+e.o:Date.now());}
@@ -1879,8 +1881,8 @@ function exGroups(){
 function exTap(k,fn){st.fxOpen=st.fxOpen||{};st.fxOpen[k]=!st.fxOpen[k];fn();}
 function exIsOpen(k){return !!(st.fxOpen&&st.fxOpen[k]);}
 function exCats(){
-  var o={},T=0;more.ledger.forEach(function(e){var k=catN(e.cat)?e.cat:'';o[k]=(o[k]||0)+toTwd(e);T+=toTwd(e);});
-  return {T:T,L:Object.keys(o).map(function(k){return {n:catN(k)||'未分類',v:o[k]};}).sort(function(a,b){return a.n==='未分類'?1:b.n==='未分類'?-1:b.v-a.v;})};
+  var o={},T=0;more.ledger.forEach(function(e){var k=catId(e.cat);o[k]=(o[k]||0)+toTwd(e);T+=toTwd(e);});
+  return {T:T,L:Object.keys(o).map(function(k){return {n:catN(k),v:o[k]};}).sort(function(a,b){return a.n==='其他'?1:b.n==='其他'?-1:b.v-a.v;})};
 }
 function catCard(){
   var C=exCats();
@@ -2347,8 +2349,8 @@ function closeSheet2(){S2=null;sh2.classList.remove('kp','frm');sh2.hidden=true;
 function allIds(){return more.people.map(function(p){return p.id;});}
 function openForm(id){
   var f;
-  if(id){var e=byId(more.ledger,id);if(!e)return;f={id:e.id,t:e.t,amt:String(e.amt),cur:e.cur,pm:e.pm||null,by:hasP(e.by)?e.by:more.people[0].id,sp:(e.sp==='s'||hasP(e.sp))?e.sp:'s',parts:(e.parts&&e.parts.filter(hasP).length)?e.parts.filter(hasP):allIds(),d:exDay(e),cat:catN(e.cat)?e.cat:null,cp:!!catN(e.cat)};}
-  else{var last=more.ledger[more.ledger.length-1],m=(last&&byId(more.methods,last.pm))||more.methods[0]||null;f={id:null,t:'',amt:'',cur:m?m.c:'THB',pm:m?m.id:null,by:more.people[0].id,sp:'s',parts:allIds(),d:msDay(Date.now()),cat:null};}
+  if(id){var e=byId(more.ledger,id);if(!e)return;f={id:e.id,t:e.t,amt:String(e.amt),cur:e.cur,pm:e.pm||null,by:hasP(e.by)?e.by:more.people[0].id,sp:(e.sp==='s'||hasP(e.sp))?e.sp:'s',parts:(e.parts&&e.parts.filter(hasP).length)?e.parts.filter(hasP):allIds(),d:exDay(e),cat:catId(e.cat)};}
+  else{var last=more.ledger[more.ledger.length-1],m=(last&&byId(more.methods,last.pm))||more.methods[0]||null;f={id:null,t:'',amt:'',cur:m?m.c:'THB',pm:m?m.id:null,by:more.people[0].id,sp:'s',parts:allIds(),d:msDay(Date.now()),cat:'etc'};}
   S2={k:'form',f:f};sh2.hidden=false;syncMask();renderSheet2();
 }
 function renderSheet2(){if(!S2)return;if(S2.k==='form')renderForm();else if(S2.k==='day')renderDayEdit();else renderMethod();}
@@ -2370,6 +2372,9 @@ function renderForm(){
     h('button',{type:'button','class':'x-btn','aria-label':'取消',onclick:closeSheet2},[ico(P_X,'var(--ink)')]),
     h('div',{'class':'kpseg',role:'group','aria-label':'分攤方式'},spl.map(function(o){var on=o[0]===cur;return h('button',{type:'button','class':on?'on':'','aria-pressed':String(on),'aria-label':o[0]==='s'?'共同':o[0]==='x'?'個人':nm(byId(ppl,o[0]))+'的個人',onclick:function(){f.sp=o[0]==='x'?(f.sp==='s'?ppl[0].id:f.sp):o[0];renderForm();}},[o[1]]);})),
     h('button',{type:'button','class':'kpcur','aria-label':'幣別，目前是'+(f.cur==='THB'?'泰銖':'台幣')+'，點一下切換',onclick:function(){f.cur=f.cur==='THB'?'TWD':'THB';renderForm();}},[f.cur,ico('<path d="M7 7h11l-3-3M17 17H6l3 3"/>','var(--sub)',14)])]));
+  /* 日期：放最上面，預設今天，點一下才改 */
+  var kpSel=function(l,opts,v,cb){var s=h('select',{'aria-label':l},opts.map(function(o){var x=h('option',{value:o[0]},[o[1]]);if(o[0]===v)x.selected=true;return x;}));s.addEventListener('change',function(){cb(s.value);});return h('label',{'class':'kpd'},[s,ico('<path d="M6 9l6 6 6-6"/>','var(--sub)',14)]);};
+  var td=msDay(Date.now());box.appendChild(h('div',{'class':'kpday'},[kpSel('日期',exDays().map(function(k){return [k,(k===td&&k!=='pre'&&k!=='post'?'今天　':'')+exDayN(k)];}),f.d,function(v){f.d=v;})]));
   /* 超大金額 */
   var num=h('span',{'class':'n'}),amt=h('div',{'class':'kpamt',role:'status','aria-label':'金額'},[h('span',{'class':'u'},[f.cur==='THB'?'฿':'NT$']),num]);
   function show(){var t=amtShow(f.amt);num.textContent=t;amt.classList.toggle('zero',!(parseFloat(f.amt)>0));amt.classList.toggle('l1',t.length>7);amt.classList.toggle('l2',t.length>10);}
@@ -2384,20 +2389,15 @@ function renderForm(){
     mrow.appendChild(b);
   });
   mrow.appendChild(h('button',{type:'button','class':'chp add','aria-label':'新增付款方式',onclick:function(){S2={k:'method',m:{id:null,n:'',c:'TWD'},back:f};renderSheet2();}},[ico(P_PLUS,'var(--mu)',16)]));
-  /* 分類：點一下選、再點一下取消；沒選過時依品項名稱自動帶入 */
-  var oldC=S2.cx||0,cr=h('div',{'class':'chips'},CATS.map(function(o){return h('button',{type:'button','class':'chp','data-c':o[0],onclick:function(){f.cat=f.cat===o[0]?null:o[0];f.cp=true;catOn();}},[o[1]]);}));
-  function catOn(){[].forEach.call(cr.children,function(b){var on=b.getAttribute('data-c')===f.cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
-  function catAuto(){if(f.cp)return;var g=catGuess(f.t);if(g===f.cat)return;f.cat=g;catOn();var b=g&&cr.querySelector('[data-c='+g+']');if(b)cr.scrollLeft=b.offsetLeft-cr.offsetLeft-60;}
-  cr.addEventListener('scroll',function(){if(S2)S2.cx=cr.scrollLeft;});catOn();row('分類',cr);cr.scrollLeft=oldC;
   row('付款方式',mrow,'pm');mrow.scrollLeft=sx;
   row('誰先付',chipsOf(ppl.map(function(p){return [p.id,nm(p)];}),f.by,function(v){f.by=v;renderForm();}));
   if(ppl.length>2&&f.sp!=='s')row('誰的個人',chipsOf(ppl.map(function(p){return [p.id,nm(p)];}),f.sp,function(v){f.sp=v;renderForm();}));
   if(ppl.length>2&&f.sp==='s')row('參與的人',h('div',{'class':'chips'},ppl.map(function(p){var on=f.parts.indexOf(p.id)>=0;return h('button',{type:'button','class':'chp'+(on?' on':''),'aria-pressed':String(on),onclick:function(){if(on){if(f.parts.length<2)return;f.parts=f.parts.filter(function(x){return x!==p.id;});}else f.parts=f.parts.concat([p.id]);renderForm();}},[nm(p)]);})));
   var t=h('input',{type:'text',placeholder:'例如：午餐',maxlength:'40','aria-label':'品項',value:f.t,enterkeyhint:'done'});
-  t.addEventListener('input',function(){f.t=t.value;catAuto();});t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)t.blur();});
+  t.addEventListener('input',function(){f.t=t.value;});t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)t.blur();});
   row('品項',t);
-  var ds=h('select',{'aria-label':'日期'},exDays().map(function(k){var o=h('option',{value:k},[exDayN(k)]);if(k===f.d)o.selected=true;return o;}));
-  ds.addEventListener('change',function(){f.d=ds.value;});t.parentNode.appendChild(h('label',{'class':'kpd'},[ds,ico('<path d="M6 9l6 6 6-6"/>','var(--sub)',14)]));
+  /* 分類：品項右邊的下拉，沒選就是其他 */
+  t.parentNode.appendChild(kpSel('分類',CATS,f.cat,function(v){f.cat=v;}));
   /* 數字鍵盤 */
   box.appendChild(h('div',{'class':'kpad'},['1','2','3','4','5','6','7','8','9','.','0','del'].map(function(k){
     var b=h('button',{type:'button','data-k':k,'aria-label':k==='del'?'刪除一位數':k==='.'?'小數點':k},[k==='del'?ico('<path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/>','currentColor',24):k]);
@@ -2408,7 +2408,7 @@ function renderForm(){
   btns.push(h('button',{type:'button','class':'btn-s',onclick:function(){
     var v=parseFloat(f.amt);if(!(v>0)){amt.classList.add('bad');return;}
     var all=f.parts.length>=ppl.length&&ppl.every(function(p){return f.parts.indexOf(p.id)>=0;});
-    var e={id:f.id||uid('e'),t:(f.t||'').trim()||'未命名',amt:v,cur:f.cur,pm:f.pm,by:f.by,sp:f.sp,parts:(f.sp==='s'&&!all)?f.parts.slice():null,d:f.d,cat:f.cat||null};
+    var e={id:f.id||uid('e'),t:(f.t||'').trim()||'未命名',amt:v,cur:f.cur,pm:f.pm,by:f.by,sp:f.sp,parts:(f.sp==='s'&&!all)?f.parts.slice():null,d:f.d,cat:catId(f.cat)};
     var was=f.id&&byId(more.ledger,f.id);if(was&&was.o!=null)e.o=was.o;st.fxOpen={};st.fxOpen[f.d]=true;
     if(f.id){more.ledger=more.ledger.map(function(x){return x.id===f.id?e:x;});}else more.ledger.push(e);
     saveMore();closeSheet2();render();}},['儲存']));
@@ -2932,7 +2932,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.9';
+var PAGE_VER='v5.9.1';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
