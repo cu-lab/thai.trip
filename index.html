@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build" content="1798351620">
+<meta name="app-build" content="1798352650">
 <meta charset="utf-8">
 <title>泰國 10天9夜｜行程（發布版）</title>
 <meta name="claude:search" content="泰國 曼谷 芭達雅 10天9夜 行程 2026.12.26–2027.01.04 逐日行程 備案">
@@ -783,8 +783,8 @@ button{-webkit-tap-highlight-color:transparent}
 .al small{margin-left:8px;font-size:12px;font-weight:400;color:var(--sub)}.al b{font-weight:500;letter-spacing:-.03em}.al em{width:40px;text-align:right;font-style:normal;font-size:12px;color:var(--sub)}.al .on em{color:var(--accent);font-weight:600}
 .pg>.ana+.cht{margin-top:16px}
 .aetc>div:not(.empty){display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line)}.aetc>div:last-child{border:0}.aetc .l{flex:1;min-width:0}.aetc b,.aetc small{display:block}.aetc b{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}.aetc small{font-size:12px;line-height:16px;color:var(--sub)}.aetc .kpd select{background:var(--key)}
-/* 長條下的日期：月/日＋星期 */
-.bars small{white-space:nowrap;letter-spacing:-.03em}.bars small em{display:block;font-style:normal;letter-spacing:0}
+/* 長條下的 Day1–Day10，窄螢幕顯示 D1 */
+.bars small{white-space:nowrap;letter-spacing:-.03em}
 @media (max-width:374px){.bars small span{display:none}}
 /* ===== 電腦版（視窗寬 1000px 以上自動套用；手機、平板直向不受影響）===== */
 @media (min-width:1000px){
@@ -1926,7 +1926,7 @@ function todayI(){var k=msDay(Date.now());return DATA.findIndex(function(d){retu
 /* 每日長條：今天用重點色，其他黑色；不在旅程期間時，選到的那天用重點色 */
 function dayBars(v,sel,tap){
   var mx=Math.max.apply(null,v)||1,t=todayI(),hl=t>=0?t:sel;
-  return h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，花費 NT$ '+fmt(v[i]),'aria-current':i===sel?'true':null,onclick:function(){tap(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(v[i]/mx*100)+'%;background:var(--'+(i===hl?'accent':'ink')+')'})]),h('small',{},[h('span',{},[x.md.split('/')[0]+'/']),x.md.split('/')[1],h('em',{},[i===t?'今天':'週'+x.wd])])]);}));
+  return h('div',{'class':'bars'},DATA.map(function(x,i){return h('button',{type:'button','aria-label':x.md+'，花費 NT$ '+fmt(v[i]),'aria-current':i===sel?'true':null,onclick:function(){tap(i);}},[h('span',{'class':'tk'},[h('i',{style:'height:'+Math.round(v[i]/mx*100)+'%;background:var(--'+(i===hl?'accent':'ink')+')'})]),h('small',{},['D',h('span',{},['ay']),String(i+1)])]);}));
 }
 function ring(p,a,b,c){
   var N=48,on=p>0?Math.max(1,Math.round(N*p/100)):0,sg='2 '+(2*Math.PI*62/N-2).toFixed(3),r=[];for(var i=0;i<on;i++)r.push(sg);
@@ -3042,7 +3042,7 @@ render();
 startShared();
 setInterval(function(){renderHeader();},60000);
 /* 畫框比螢幕上看得到的範圍高時（例如從主畫面打開），把版面縮到看得見的高度 */
-var PAGE_VER='v5.10.1';
+var PAGE_VER='v5.10.2';
 (function(){
   var ioBottom=null,pr=document.createElement('div');pr.setAttribute('aria-hidden','true');
   pr.style.cssText='position:fixed;left:0;top:0;width:1px;height:100%;opacity:0;pointer-events:none';
